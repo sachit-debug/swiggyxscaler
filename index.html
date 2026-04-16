@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Scaler × Swiggy — A Virtual Company Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── ROOT VARIABLES (v2 exact) ── */
+  :root {
+    --bg: #faf7f2;
+    --bg2: #f4efe6;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.07);
+    --border2: rgba(0,0,0,0.12);
+    --text: #1a1714;
+    --text2: #5a5650;
+    --text3: #9a9490;
+    --academy: #2563eb;
+    --academy-light: #eff6ff;
+    --academy-mid: #bfdbfe;
+    --dsml: #059669;
+    --dsml-light: #ecfdf5;
+    --dsml-mid: #a7f3d0;
+    --aiml: #d97706;
+    --aiml-light: #fffbeb;
+    --aiml-mid: #fcd34d;
+    --swiggy: #ff5722;
+    --swiggy-light: #fff3f0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; color-scheme: light; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--swiggy); }
+  .nav-pills { display: flex; gap: 8px; }
+  .nav-pill {
+    padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .nav-pill.academy { background: var(--academy-light); color: var(--academy); }
+  .nav-pill.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .nav-pill.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .nav-pill.grey    { background: #f3f4f6; color: #374151; }
+  .nav-pill:hover   { opacity: 0.75; transform: translateY(-1px); }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--swiggy); z-index: 200; width: 0;
+    transition: width 0.1s linear;
+  }
+
+  /* ── HERO ── */
+  .hero { padding: 80px 40px 60px; max-width: 1200px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--swiggy-light); border: 1px solid rgba(255,87,34,0.2);
+    color: var(--swiggy); font-size: 12px; font-weight: 600; padding: 5px 14px;
+    border-radius: 100px; margin-bottom: 24px; letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 20px; max-width: 880px;
+  }
+  .hero-title .accent-academy { color: var(--academy); }
+  .hero-title .accent-dsml    { color: var(--dsml); }
+  .hero-title .accent-aiml    { color: var(--aiml); }
+  .hero-title .accent-swiggy  { color: var(--swiggy); }
+  .hero-subtitle { font-size: 17px; color: var(--text2); max-width: 640px; line-height: 1.7; margin-bottom: 36px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .legend-item.academy { background: var(--academy-light); color: var(--academy); }
+  .legend-item.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .legend-item.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .legend-dot.academy  { background: var(--academy); }
+  .legend-dot.dsml     { background: var(--dsml); }
+  .legend-dot.aiml     { background: var(--aiml); }
+
+  /* ── LAYOUT ── */
+  section { max-width: 1200px; margin: 0 auto; padding: 20px 40px 60px; }
+  .divider { max-width: 1200px; margin: 0 auto 20px; padding: 0 40px; border-top: 1px solid var(--border); }
+
+  /* ── SECTION HEADINGS ── */
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+  .section-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
+  .section-desc { font-size: 15px; color: var(--text2); max-width: 560px; margin-bottom: 40px; line-height: 1.7; }
+
+  /* ── DARK INTRO BANNER ── */
+  .dark-banner {
+    background: linear-gradient(135deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%);
+    border-radius: var(--radius); padding: 40px 48px; color: white; margin-bottom: 40px;
+    position: relative; overflow: hidden;
+  }
+  .dark-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(255,87,34,0.15) 0%, transparent 60%);
+  }
+  .dark-banner-inner { position: relative; z-index: 1; }
+  .dark-banner h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+  .dark-banner p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; max-width: 760px; }
+  .swiggy-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,87,34,0.2); border: 1px solid rgba(255,87,34,0.4);
+    color: #ff8a65; font-size: 12px; font-weight: 600; padding: 4px 12px;
+    border-radius: 100px; margin-bottom: 16px;
+  }
+
+  /* ── ROLE CARDS ── */
+  .roles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 40px; }
+  .role-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s, transform 0.2s; }
+  .role-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .role-card-header { padding: 28px 28px 20px; position: relative; }
+  .role-card-header.academy { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+  .role-card-header.dsml    { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+  .role-card-header.aiml    { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+  .role-bg-letter { font-family: 'Bricolage Grotesque', sans-serif; font-size: 80px; font-weight: 900; line-height: 1; opacity: 0.07; position: absolute; right: 16px; top: 10px; letter-spacing: -4px; }
+  .role-bg-letter.academy { color: var(--academy); }
+  .role-bg-letter.dsml    { color: var(--dsml); }
+  .role-bg-letter.aiml    { color: var(--aiml); }
+  .role-avatar { font-size: 32px; margin-bottom: 12px; }
+  .role-program-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; display: inline-block; color: white; }
+  .role-program-tag.academy { background: var(--academy); }
+  .role-program-tag.dsml    { background: var(--dsml); }
+  .role-program-tag.aiml    { background: var(--aiml); }
+  .role-name  { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2px; }
+  .role-title { font-size: 13px; color: var(--text2); }
+  .role-card-body { padding: 20px 28px 24px; }
+  .role-quote { font-size: 13px; color: var(--text2); line-height: 1.7; font-style: italic; border-left: 2px solid var(--border2); padding-left: 14px; margin-bottom: 16px; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-chip { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 6px; }
+  .skill-chip.academy { background: var(--academy-light); color: var(--academy); }
+  .skill-chip.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .skill-chip.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+
+  /* ── ACCORDION ── */
+  .accordion { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
+  .acc-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .acc-trigger {
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600; color: var(--text);
+    transition: background 0.15s;
+  }
+  .acc-trigger:hover { background: var(--bg2); }
+  .acc-trigger-left { display: flex; align-items: center; gap: 12px; }
+  .acc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .acc-dot.academy { background: var(--academy); }
+  .acc-dot.dsml    { background: var(--dsml); }
+  .acc-dot.aiml    { background: var(--aiml); }
+  .acc-chevron { font-size: 11px; color: var(--text3); transition: transform 0.3s; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .acc-item.open .acc-body { max-height: 700px; }
+  .acc-inner { padding: 0 22px 20px; border-top: 1px solid var(--border); }
+  .acc-inner p { font-size: 13.5px; color: var(--text2); line-height: 1.8; padding-top: 16px; }
+  .acc-inner p + p { margin-top: 10px; }
+  .acc-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .acc-meta-item { font-size: 12px; color: var(--text2); background: var(--bg2); padding: 5px 12px; border-radius: 100px; }
+  .acc-meta-item strong { color: var(--text); }
+
+  /* ── STORY TIMELINE ── */
+  .story-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+  .story-header { padding: 24px 28px; border-bottom: 1px solid var(--border); background: var(--bg2); }
+  .story-header-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .story-chapter-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); }
+  .story-header-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .story-header-sub { font-size: 12.5px; color: var(--text2); }
+  .story-timeline { padding: 24px 28px; }
+  .story-beat { display: flex; gap: 16px; padding-bottom: 24px; position: relative; }
+  .story-beat:last-child { padding-bottom: 0; }
+  .story-beat:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--border); }
+  .story-beat-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; z-index: 1; }
+  .story-beat-icon.academy { background: var(--academy-light); }
+  .story-beat-icon.dsml    { background: var(--dsml-light); }
+  .story-beat-icon.aiml    { background: var(--aiml-light); }
+  .story-beat-icon.all     { background: var(--bg2); }
+  .story-beat-body { flex: 1; padding-top: 4px; }
+  .story-beat-who { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+  .story-beat-who.academy { color: var(--academy); }
+  .story-beat-who.dsml    { color: var(--dsml); }
+  .story-beat-who.aiml    { color: var(--aiml); }
+  .story-beat-who.all     { color: var(--text3); }
+  .story-beat-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 4px; }
+  .story-beat-text { font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .story-beat-text strong { color: var(--text); font-weight: 600; }
+  .story-beat-text em { font-style: italic; color: var(--text3); }
+
+  /* ── FLOW JOURNEY (project weeks) ── */
+  .flow-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 40px; box-shadow: var(--shadow-sm); margin-bottom: 40px; }
+  .flow-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .flow-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+  .flow-journey { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 4px; }
+  .flow-step { flex: 1; min-width: 160px; position: relative; }
+  .flow-step:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text3); z-index: 2; }
+  .flow-step-inner { background: var(--bg); border-radius: var(--radius-sm); padding: 16px; margin-right: 28px; height: 100%; }
+  .flow-step:last-child .flow-step-inner { margin-right: 0; }
+  .flow-step-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px; }
+  .flow-step-tag.academy { color: var(--academy); }
+  .flow-step-tag.dsml    { color: var(--dsml); }
+  .flow-step-tag.aiml    { color: var(--aiml); }
+  .flow-step-tag.all     { color: var(--text3); }
+  .flow-step-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.2px; }
+  .flow-step-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+  /* ── COLLABORATION / CHAT ── */
+  .collab-intro { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 40px; margin-bottom: 32px; box-shadow: var(--shadow-sm); }
+  .collab-intro-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 6px; }
+  .collab-intro-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; max-width: 620px; }
+  .chat-thread { display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .chat-avatar { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .chat-avatar.academy { background: var(--academy-light); }
+  .chat-avatar.dsml    { background: var(--dsml-light); }
+  .chat-avatar.aiml    { background: var(--aiml-light); }
+  .chat-bubble { background: var(--bg); border: 1px solid var(--border); border-radius: 4px 12px 12px 12px; padding: 10px 14px; max-width: 680px; }
+  .chat-who { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .chat-who.academy { color: var(--academy); }
+  .chat-who.dsml    { color: var(--dsml); }
+  .chat-who.aiml    { color: var(--aiml); }
+  .chat-text { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .chat-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); margin-left: auto; padding-top: 2px; white-space: nowrap; }
+
+  /* ── HANDOFF GRID ── */
+  .handoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .handoff-card { background: var(--bg); border-radius: var(--radius-sm); padding: 20px; border: 1px solid var(--border); }
+  .handoff-pair { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .handoff-from, .handoff-to { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .handoff-from.academy, .handoff-to.academy { background: var(--academy-light); color: var(--academy); }
+  .handoff-from.dsml,    .handoff-to.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .handoff-from.aiml,    .handoff-to.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .handoff-arrow { font-size: 14px; color: var(--text3); }
+  .handoff-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; font-family: 'Bricolage Grotesque', sans-serif; }
+  .handoff-items { display: flex; flex-direction: column; gap: 7px; }
+  .handoff-item { font-size: 12px; color: var(--text2); display: flex; gap: 8px; align-items: flex-start; line-height: 1.55; }
+  .handoff-bullet { color: var(--text3); margin-top: 1px; flex-shrink: 0; }
+
+  /* ── ROLE PILL ── */
+  .role-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; letter-spacing: 0.3px; text-transform: uppercase; margin-left: 4px; }
+  .role-pill.academy { background: var(--academy-light); color: var(--academy); }
+  .role-pill.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .role-pill.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+
+  /* ── QUICK PICKER ── */
+  .quick-picker { background: linear-gradient(135deg, #18181b, #27272a); border-radius: var(--radius); padding: 40px 48px; color: white; margin-bottom: 40px; position: relative; overflow: hidden; }
+  .quick-picker::after { content: '🍊'; position: absolute; right: 40px; bottom: -10px; font-size: 160px; opacity: 0.06; line-height: 1; }
+  .quick-picker-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 6px; }
+  .quick-picker-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+  .qp-rows { display: flex; flex-direction: column; gap: 10px; }
+  .qp-row { display: grid; grid-template-columns: 1fr auto; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px 20px; gap: 16px; }
+  .qp-question { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .qp-answer { font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 100px; white-space: nowrap; letter-spacing: 0.3px; }
+  .qp-answer.academy { background: rgba(37,99,235,0.3); color: #93c5fd; }
+  .qp-answer.dsml    { background: rgba(5,150,105,0.3); color: #6ee7b7; }
+  .qp-answer.aiml    { background: rgba(217,119,6,0.3); color: #fcd34d; }
+
+  /* ── CAREER CARDS ── */
+  .career-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 40px; }
+  .career-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s, transform 0.2s; }
+  .career-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .career-card-header { padding: 24px 24px 18px; }
+  .career-card-header.academy { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+  .career-card-header.dsml    { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+  .career-card-header.aiml    { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+  .career-program-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; display: inline-block; color: white; }
+  .career-program-tag.academy { background: var(--academy); }
+  .career-program-tag.dsml    { background: var(--dsml); }
+  .career-program-tag.aiml    { background: var(--aiml); }
+  .career-name  { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 2px; }
+  .career-role  { font-size: 12px; color: var(--text2); }
+  .career-body  { padding: 18px 24px 22px; }
+  .career-years { display: flex; flex-direction: column; gap: 10px; }
+  .career-year  { display: flex; gap: 12px; align-items: flex-start; }
+  .year-badge   { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; white-space: nowrap; }
+  .year-badge.academy { background: var(--academy-light); color: var(--academy); }
+  .year-badge.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .year-badge.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .year-content { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+  .year-content strong { color: var(--text); font-weight: 600; }
+  .career-salary { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 8px; padding: 10px 14px; }
+  .cs-label { font-size: 11px; color: var(--text3); }
+  .cs-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; }
+  .cs-val.academy { color: var(--academy); }
+  .cs-val.dsml    { color: var(--dsml); }
+  .cs-val.aiml    { color: var(--aiml); }
+
+  /* ── HONEST SUMMARY ── */
+  .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 40px; box-shadow: var(--shadow-sm); }
+  .summary-card-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 16px; }
+  .summary-card p { font-size: 14px; color: var(--text2); line-height: 1.9; max-width: 820px; }
+  .summary-card p + p { margin-top: 12px; }
+
+  /* ── METRICS ROW ── */
+  .metrics-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 40px; }
+  .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 22px 20px; text-align: center; box-shadow: var(--shadow-sm); }
+  .metric-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+  .metric-val.s { color: var(--swiggy); }
+  .metric-val.a { color: var(--academy); }
+  .metric-val.d { color: var(--dsml); }
+  .metric-val.m { color: var(--aiml); }
+  .metric-label { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer { max-width: 1200px; margin: 60px auto 40px; padding: 0 40px; border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.5px; }
+  .footer-note { font-size: 12px; color: var(--text3); }
+
+  /* ── FADE UP ANIMATION ── */
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ══════════════════════════════════════════
+     NEW CSS — ORDER FLOW DIAGRAM
+  ══════════════════════════════════════════ */
+  .order-flow-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 36px 36px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 40px;
+  }
+  .ofl-legend { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .ofl-legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); font-weight: 500; }
+  .ofl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .ofl-dot.academy { background: var(--academy); }
+  .ofl-dot.dsml    { background: var(--dsml); }
+  .ofl-dot.aiml    { background: var(--aiml); }
+  .ofl-row { display: flex; align-items: stretch; gap: 0; margin-bottom: 8px; }
+  .ofl-row.reverse { flex-direction: row-reverse; }
+  .ofl-row.three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 16px; }
+  .ofl-step {
+    flex: 1; min-width: 0;
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px 16px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .ofl-step:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .ofl-team { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .ofl-team.academy { color: var(--academy); }
+  .ofl-team.dsml    { color: var(--dsml); }
+  .ofl-team.aiml    { color: var(--aiml); }
+  .ofl-icon { font-size: 22px; margin-bottom: 8px; line-height: 1; }
+  .ofl-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: -0.2px; color: var(--text); margin-bottom: 7px; line-height: 1.3; }
+  .ofl-desc { font-size: 12px; color: var(--text2); line-height: 1.65; }
+  .ofl-arrow { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; font-size: 18px; padding-bottom: 20px; }
+  .ofl-arrow.academy { color: var(--academy); }
+  .ofl-arrow.dsml    { color: var(--dsml); }
+  .ofl-arrow.aiml    { color: var(--aiml); }
+  .ofl-continues { text-align: center; font-size: 13px; color: var(--text3); padding: 12px 0 8px; font-style: italic; }
+
+  /* ══════════════════════════════════════════
+     NEW CSS — TEAM SECTION HEADERS
+  ══════════════════════════════════════════ */
+  .team-header { border-radius: var(--radius); padding: 40px 48px; margin-bottom: 40px; position: relative; overflow: hidden; }
+  .team-header.academy { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+  .team-header.dsml    { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+  .team-header.aiml    { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+  .team-header-bg { font-family: 'Bricolage Grotesque', sans-serif; font-size: 160px; font-weight: 900; line-height: 1; opacity: 0.06; position: absolute; right: 24px; bottom: -24px; letter-spacing: -8px; pointer-events: none; }
+  .team-header-bg.academy { color: var(--academy); }
+  .team-header-bg.dsml    { color: var(--dsml); }
+  .team-header-bg.aiml    { color: var(--aiml); }
+  .team-header-inner { position: relative; z-index: 1; }
+  .team-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 12px; border-radius: 100px; display: inline-block; margin-bottom: 14px; color: white; }
+  .team-tag.academy { background: var(--academy); }
+  .team-tag.dsml    { background: var(--dsml); }
+  .team-tag.aiml    { background: var(--aiml); }
+  .team-header-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+  .team-header-desc { font-size: 15px; color: var(--text2); max-width: 640px; line-height: 1.7; }
+
+  /* ── ROLE DETAIL CARDS (2×2 grid per team) ── */
+  .team-roles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
+  .role-detail-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s, transform 0.2s; }
+  .role-detail-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .rdc-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); }
+  .rdc-header.academy { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+  .rdc-header.dsml    { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+  .rdc-header.aiml    { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+  .rdc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .rdc-person { display: flex; align-items: center; gap: 12px; }
+  .rdc-avatar { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .rdc-avatar.academy { background: var(--academy-light); }
+  .rdc-avatar.dsml    { background: var(--dsml-light); }
+  .rdc-avatar.aiml    { background: var(--aiml-light); }
+  .rdc-name  { font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+  .rdc-title { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .rdc-salary { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+  .rdc-salary.academy { background: var(--academy-light); color: var(--academy); }
+  .rdc-salary.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .rdc-salary.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .rdc-quote { font-size: 12.5px; color: var(--text2); font-style: italic; line-height: 1.65; }
+  .rdc-body { padding: 18px 24px 20px; }
+  .rdc-section-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; margin-top: 14px; }
+  .rdc-section-label:first-child { margin-top: 0; }
+  .rdc-tasks { display: flex; flex-direction: column; gap: 7px; margin-bottom: 4px; }
+  .rdc-task  { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+  .rdc-task-bullet { flex-shrink: 0; margin-top: 2px; font-size: 14px; }
+  .rdc-task-bullet.academy { color: var(--academy); }
+  .rdc-task-bullet.dsml    { color: var(--dsml); }
+  .rdc-task-bullet.aiml    { color: var(--aiml); }
+  .rdc-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rdc-tool { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 6px; }
+  .rdc-tool.academy { background: var(--academy-light); color: var(--academy); }
+  .rdc-tool.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .rdc-tool.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+
+  /* ── TEAM COLLAB STRIP ── */
+  .team-collab-strip { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 40px; box-shadow: var(--shadow-sm); }
+  .tcs-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .tcs-sub   { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+  .tcs-row   { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .tcs-row:last-child { margin-bottom: 0; }
+  .tcs-dot   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .tcs-dot.academy { background: var(--academy); }
+  .tcs-dot.dsml    { background: var(--dsml); }
+  .tcs-dot.aiml    { background: var(--aiml); }
+  .tcs-text  { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .tcs-text strong { color: var(--text); font-weight: 600; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .roles-grid, .career-grid, .team-roles-grid { grid-template-columns: 1fr; }
+    .handoff-grid { grid-template-columns: 1fr; }
+    .metrics-row { grid-template-columns: repeat(2,1fr); }
+    nav, .hero, section, .divider, footer { padding-left: 20px; padding-right: 20px; }
+    .flow-journey { flex-direction: column; gap: 12px; }
+    .flow-step::after { display: none; }
+    .flow-step-inner { margin-right: 0; }
+    .nav-pills { display: none; }
+    .dark-banner, .quick-picker, .team-header { padding: 28px 24px; }
+    .ofl-row, .ofl-row.reverse { flex-direction: column; gap: 10px; }
+    .ofl-row.three-col { grid-template-columns: 1fr; }
+    .ofl-arrow { width: auto; padding: 0; transform: rotate(90deg); }
+  }
+
+  /* ══════════════════════════════════════
+     APP MOCKUP
+  ══════════════════════════════════════ */
+  .mockup-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 40px; box-shadow: var(--shadow-sm); margin-bottom: 40px; }
+  .mockup-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+  .mockup-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .mockup-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+  .mockup-layout { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 700px) { .mockup-layout { grid-template-columns: 1fr; } }
+
+  .phone-frame { width: 240px; background: #1a1a1a; border-radius: 36px; padding: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); flex-shrink: 0; margin: 0 auto; }
+  .phone-notch { width: 80px; height: 6px; background: #333; border-radius: 3px; margin: 0 auto 10px; }
+  .phone-screen { background: #fff; border-radius: 26px; overflow: hidden; }
+  .phone-status { background: #ff5722; color: white; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 600; }
+  .phone-search { background: #fff3f0; margin: 10px; border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #9a9490; border: 1px solid rgba(255,87,34,0.15); }
+  .phone-banner { background: linear-gradient(135deg, #fff7ed, #fef3c7); margin: 0 10px; border-radius: 10px; padding: 10px 12px; font-size: 10px; margin-bottom: 10px; border: 1px solid rgba(217,119,6,0.15); }
+  .phone-banner-title { font-weight: 700; color: #1a1714; font-size: 11px; margin-bottom: 2px; }
+  .phone-banner-sub { color: var(--text2); }
+  .phone-section-head { padding: 2px 10px 6px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #1a1714; }
+  .phone-cards { display: flex; gap: 8px; padding: 0 10px 10px; overflow: hidden; }
+  .phone-card { flex-shrink: 0; width: 110px; background: var(--bg2); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .phone-card-img { height: 64px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .phone-card-img.orange { background: #fff3f0; }
+  .phone-card-img.green  { background: #ecfdf5; }
+  .phone-card-img.yellow { background: #fffbeb; }
+  .phone-card-body { padding: 6px 7px 8px; }
+  .phone-card-name { font-size: 10px; font-weight: 700; color: #1a1714; }
+  .phone-card-sub  { font-size: 9px; color: #9a9490; margin-top: 1px; }
+  .phone-card-rating { font-size: 9px; color: #d97706; margin-top: 2px; }
+
+  .mockup-annotations { display: flex; flex-direction: column; gap: 14px; }
+  .annot { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: default; transition: box-shadow 0.2s; }
+  .annot:hover { box-shadow: var(--shadow-md); }
+  .annot-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .annot-dot.academy { background: var(--academy); }
+  .annot-dot.dsml    { background: var(--dsml); }
+  .annot-dot.aiml    { background: var(--aiml); }
+  .annot-body {}
+  .annot-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 3px; }
+  .annot-label.academy { color: var(--academy); }
+  .annot-label.dsml    { color: var(--dsml); }
+  .annot-label.aiml    { color: var(--aiml); }
+  .annot-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .annot-desc  { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .annot-link  { font-size: 11px; font-weight: 600; margin-top: 4px; display: inline-block; text-decoration: none; }
+  .annot-link.academy { color: var(--academy); }
+  .annot-link.dsml    { color: var(--dsml); }
+  .annot-link.aiml    { color: var(--aiml); }
+
+  /* ══════════════════════════════════════
+     ANIMATED ORDER FLOW
+  ══════════════════════════════════════ */
+  .afl-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 36px; box-shadow: var(--shadow-sm); margin-bottom: 40px; }
+  .afl-controls { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .afl-counter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); }
+  .afl-progress { flex: 1; min-width: 120px; height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+  .afl-progress-fill { height: 100%; background: var(--swiggy); border-radius: 2px; transition: width 0.4s ease; }
+  .afl-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .afl-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); font-weight: 500; }
+  .afl-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .afl-legend-dot.academy { background: var(--academy); }
+  .afl-legend-dot.dsml    { background: var(--dsml); }
+  .afl-legend-dot.aiml    { background: var(--aiml); }
+
+  .afl-stage { display: none; }
+  .afl-stage.active { display: block; animation: stageIn 0.35s ease; }
+  @keyframes stageIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  .afl-step-card { background: var(--bg); border-radius: var(--radius); border: 2px solid transparent; padding: 24px 28px; transition: all 0.3s; }
+  .afl-step-card.academy { border-color: var(--academy); background: var(--academy-light); }
+  .afl-step-card.dsml    { border-color: var(--dsml);    background: var(--dsml-light); }
+  .afl-step-card.aiml    { border-color: var(--aiml);    background: var(--aiml-light); }
+
+  .afl-team-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; display: inline-block; color: white; margin-bottom: 14px; }
+  .afl-team-badge.academy { background: var(--academy); }
+  .afl-team-badge.dsml    { background: var(--dsml); }
+  .afl-team-badge.aiml    { background: var(--aiml); }
+
+  .afl-step-icon  { font-size: 36px; margin-bottom: 10px; line-height: 1; }
+  .afl-step-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .afl-step-desc  { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+  .afl-step-insight { background: rgba(0,0,0,0.04); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--text2); line-height: 1.7; border-left: 3px solid; }
+  .afl-step-insight.academy { border-color: var(--academy); }
+  .afl-step-insight.dsml    { border-color: var(--dsml); }
+  .afl-step-insight.aiml    { border-color: var(--aiml); }
+  .afl-step-insight strong  { color: var(--text); }
+  .afl-goto { font-size: 11px; font-weight: 600; margin-top: 14px; display: inline-block; text-decoration: none; padding: 4px 12px; border-radius: 100px; border: 1px solid; cursor: pointer; }
+  .afl-goto.academy { color: var(--academy); border-color: var(--academy-mid); background: var(--academy-light); }
+  .afl-goto.dsml    { color: var(--dsml);    border-color: var(--dsml-mid);    background: var(--dsml-light); }
+  .afl-goto.aiml    { color: var(--aiml);    border-color: var(--aiml-mid);    background: var(--aiml-light); }
+
+  .afl-nav { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .afl-dots { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+  .afl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border2); cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+  .afl-dot.done   { background: var(--text3); border-color: var(--text3); }
+  .afl-dot.active { background: var(--swiggy); border-color: var(--swiggy); transform: scale(1.3); }
+
+  /* ══════════════════════════════════════
+     EXPANDABLE ROLE CARDS
+  ══════════════════════════════════════ */
+  .rdc-expand-btn { width: 100%; background: var(--bg2); border: none; border-top: 1px solid var(--border); padding: 10px 24px; text-align: left; font-size: 12px; font-weight: 600; color: var(--text2); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.15s; }
+  .rdc-expand-btn:hover { background: var(--bg); }
+  .rdc-expand-btn .exp-chevron { margin-left: auto; font-size: 10px; transition: transform 0.3s; color: var(--text3); }
+  .rdc-expand-btn.open .exp-chevron { transform: rotate(180deg); }
+  .rdc-tuesday { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .rdc-tuesday.open { max-height: 500px; }
+  .rdc-tuesday-inner { padding: 16px 24px 20px; background: var(--bg); border-top: 1px solid var(--border); }
+  .rdc-tuesday-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+  .rdc-tuesday-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .rdc-tuesday-item:last-child { border-bottom: none; }
+  .rdc-tuesday-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); white-space: nowrap; margin-top: 3px; flex-shrink: 0; width: 52px; }
+  .rdc-tuesday-what { flex: 1; }
+  .rdc-tuesday-what .cmd { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--bg2); padding: 2px 7px; border-radius: 4px; color: var(--text); display: inline-block; margin-top: 3px; }
+
+  /* ══════════════════════════════════════
+     ANIMATED SLACK THREAD
+  ══════════════════════════════════════ */
+  .slack-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+  .slack-header { background: #1a1a2e; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+  .slack-channel { font-size: 13px; font-weight: 700; color: white; }
+  .slack-channel-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-left: 4px; }
+  .slack-live-badge { margin-left: auto; background: #e3116c; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; letter-spacing: 0.5px; }
+  .slack-body { padding: 20px 24px; min-height: 200px; }
+  .slack-msg-wrap { opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s ease; margin-bottom: 14px; }
+  .slack-msg-wrap.visible { opacity: 1; transform: translateY(0); }
+  .slack-msg-inner { display: flex; gap: 10px; align-items: flex-start; }
+  .slack-av { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .slack-av.academy { background: var(--academy-light); }
+  .slack-av.dsml    { background: var(--dsml-light); }
+  .slack-av.aiml    { background: var(--aiml-light); }
+  .slack-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+  .slack-name { font-size: 13px; font-weight: 700; }
+  .slack-name.academy { color: var(--academy); }
+  .slack-name.dsml    { color: var(--dsml); }
+  .slack-name.aiml    { color: var(--aiml); }
+  .slack-time-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); }
+  .slack-bubble { font-size: 13px; color: var(--text2); line-height: 1.7; background: var(--bg); border: 1px solid var(--border); border-radius: 4px 12px 12px 12px; padding: 10px 14px; }
+  .slack-controls { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: var(--bg2); }
+  .slack-play-btn { background: #1a1a2e; color: white; border: none; border-radius: 8px; padding: 8px 18px; font-size: 12px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+  .slack-play-btn:hover { opacity: 0.85; }
+  .slack-hint { font-size: 12px; color: var(--text3); }
+
+  /* ══════════════════════════════════════
+     BEFORE / AFTER — SWIGGY PREDICT
+  ══════════════════════════════════════ */
+  .ba-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 32px; }
+  .ba-header { padding: 20px 28px; background: var(--bg2); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .ba-header-text h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 700; }
+  .ba-header-text p  { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .ba-tabs { display: flex; gap: 0; padding: 0 28px; border-bottom: 1px solid var(--border); background: var(--bg2); }
+  .ba-tab { padding: 12px 20px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text3); transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; }
+  .ba-tab.active { color: var(--text); border-bottom-color: var(--swiggy); }
+  .ba-panel { display: none; padding: 28px; }
+  .ba-panel.active { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 640px) { .ba-panel.active { grid-template-columns: 1fr; } }
+
+  .ba-phone { width: 180px; background: #1a1a1a; border-radius: 28px; padding: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.15); margin: 0 auto; }
+  .ba-phone-screen { background: #fff; border-radius: 20px; overflow: hidden; }
+  .ba-phone-status { background: #ff5722; color: white; padding: 6px 12px; font-size: 9px; font-weight: 700; display: flex; justify-content: space-between; }
+  .ba-phone-section { padding: 8px 10px 4px; font-size: 10px; font-weight: 700; color: #1a1714; }
+  .ba-phone-cards { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 10px; }
+  .ba-phone-card { background: var(--bg2); border-radius: 7px; padding: 8px 9px; display: flex; gap: 7px; align-items: center; border: 1px solid var(--border); }
+  .ba-phone-card-icon { font-size: 18px; flex-shrink: 0; }
+  .ba-phone-card-name { font-size: 10px; font-weight: 700; color: #1a1714; }
+  .ba-phone-card-sub  { font-size: 9px; color: #9a9490; }
+  .ba-phone-highlight { border: 2px solid var(--aiml); background: var(--aiml-light); }
+  .ba-phone-for-you { background: var(--aiml-light); padding: 6px 10px; margin: 0 8px 8px; border-radius: 7px; border: 1px solid var(--aiml-mid); }
+  .ba-phone-for-you-label { font-size: 9px; font-weight: 700; color: var(--aiml); }
+  .ba-phone-for-you-sub   { font-size: 8px; color: var(--text2); }
+
+  .ba-detail { }
+  .ba-detail h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .ba-detail p  { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 14px; }
+  .ba-bullets { display: flex; flex-direction: column; gap: 8px; }
+  .ba-bullet { display: flex; gap: 8px; font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .ba-bullet-icon { flex-shrink: 0; font-size: 15px; }
+  .ba-result { background: var(--bg2); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 14px; border: 1px solid var(--border); }
+  .ba-result-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+  .ba-result-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+  .ba-stat { text-align: center; }
+  .ba-stat-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: var(--dsml); }
+  .ba-stat-lbl { font-size: 11px; color: var(--text3); }
+
+  /* ══════════════════════════════════════
+     CAREER VISUAL TIMELINE
+  ══════════════════════════════════════ */
+  .career-timeline { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 40px; }
+  @media (max-width: 900px) { .career-timeline { grid-template-columns: 1fr; } }
+  .ct-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ct-header { padding: 22px 24px 16px; }
+  .ct-header.academy { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+  .ct-header.dsml    { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+  .ct-header.aiml    { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+  .ct-prog-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; color: white; display: inline-block; margin-bottom: 8px; }
+  .ct-prog-tag.academy { background: var(--academy); }
+  .ct-prog-tag.dsml    { background: var(--dsml); }
+  .ct-prog-tag.aiml    { background: var(--aiml); }
+  .ct-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+  .ct-subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .ct-body { padding: 0; }
+  .ct-step { display: flex; gap: 0; align-items: stretch; position: relative; }
+  .ct-step:last-child .ct-line { display: none; }
+  .ct-left { width: 48px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 16px 0 0; }
+  .ct-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 2px solid; }
+  .ct-dot.academy { background: var(--academy-light); border-color: var(--academy); }
+  .ct-dot.dsml    { background: var(--dsml-light);    border-color: var(--dsml); }
+  .ct-dot.aiml    { background: var(--aiml-light);    border-color: var(--aiml); }
+  .ct-line { flex: 1; width: 2px; background: var(--border); margin-top: 4px; }
+  .ct-content { flex: 1; padding: 12px 20px 16px 0; }
+  .ct-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 6px; margin-bottom: 5px; display: inline-block; }
+  .ct-year-badge.academy { background: var(--academy-light); color: var(--academy); }
+  .ct-year-badge.dsml    { background: var(--dsml-light);    color: var(--dsml); }
+  .ct-year-badge.aiml    { background: var(--aiml-light);    color: var(--aiml); }
+  .ct-role { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .ct-what { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .ct-salary-bar { margin: 0 16px 16px; }
+  .ct-salary-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .ct-salary-track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+  .ct-salary-fill { height: 100%; border-radius: 3px; }
+  .ct-salary-fill.academy { background: var(--academy); }
+  .ct-salary-fill.dsml    { background: var(--dsml); }
+  .ct-salary-fill.aiml    { background: var(--aiml); }
+
+  /* ══════════════════════════════════════
+     PROGRAM QUIZ
+  ══════════════════════════════════════ */
+  .quiz-wrap { background: linear-gradient(135deg, #18181b, #27272a); border-radius: var(--radius); padding: 40px 48px; color: white; margin-bottom: 40px; position: relative; overflow: hidden; }
+  .quiz-wrap::after { content: '?'; position: absolute; right: 32px; bottom: -20px; font-size: 200px; font-weight: 900; font-family: 'Bricolage Grotesque', sans-serif; opacity: 0.04; line-height: 1; }
+  .quiz-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 4px; }
+  .quiz-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+  .quiz-screen { }
+  .quiz-q-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+  .quiz-question { font-size: 17px; font-weight: 600; color: white; margin-bottom: 20px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 18px; font-size: 13px; color: rgba(255,255,255,0.8); cursor: pointer; transition: all 0.2s; text-align: left; }
+  .quiz-option:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
+  .quiz-option.selected { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); color: white; }
+  .quiz-result { display: none; }
+  .quiz-result.show { display: block; animation: stageIn 0.4s ease; }
+  .quiz-result-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; padding: 4px 12px; border-radius: 100px; display: inline-block; }
+  .quiz-result-tag.academy { background: var(--academy); color: white; }
+  .quiz-result-tag.dsml    { background: var(--dsml);    color: white; }
+  .quiz-result-tag.aiml    { background: var(--aiml);    color: white; }
+  .quiz-result-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 10px; }
+  .quiz-result-why   { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 20px; }
+  .quiz-result-why strong { color: white; }
+  .quiz-not-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .quiz-not-row  { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: rgba(255,255,255,0.6); }
+  .quiz-not-row strong { color: rgba(255,255,255,0.85); }
+  .quiz-restart { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .quiz-restart:hover { background: rgba(255,255,255,0.18); }
+  .quiz-progress-dots { display: flex; gap: 8px; margin-bottom: 24px; }
+  .quiz-pdot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: background 0.2s; }
+  .quiz-pdot.done   { background: rgba(255,255,255,0.5); }
+  .quiz-pdot.active { background: white; }
+
+  /* ══════════════════════════════════════
+     VISUAL BREAK / CALLOUT
+  ══════════════════════════════════════ */
+  .visual-break { background: linear-gradient(135deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%); border-radius: var(--radius); padding: 48px; color: white; margin: 40px 0; text-align: center; position: relative; overflow: hidden; }
+  .visual-break::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(255,87,34,0.2) 0%, transparent 60%); }
+  .visual-break-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .visual-break-quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.3; letter-spacing: -0.5px; margin-bottom: 12px; }
+  /* ══════════════════════════════════════
+     ILLUSTRATED FLOW OVERVIEW (Option A)
+  ══════════════════════════════════════ */
+  .ifl-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 40px 40px; box-shadow: var(--shadow-sm); margin-bottom: 32px; overflow: hidden; }
+  .ifl-header-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; flex-wrap: wrap; gap: 12px; }
+  .ifl-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); }
+  .ifl-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.6px; }
+  .ifl-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+  .ifl-map { position: relative; width: 100%; padding: 20px 0; }
+  .ifl-svg { width: 100%; height: auto; display: block; }
+  .ifl-node-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; fill: var(--text); }
+  .ifl-node-sub   { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; fill: var(--text2); }
+  .ifl-node-team  { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.5px; }
+
+  /* Path draw animation */
+  .ifl-path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2000; stroke-dashoffset: 2000; transition: stroke-dashoffset 2.2s ease; }
+  .ifl-path.drawn { stroke-dashoffset: 0; }
+  .ifl-path.academy { stroke: var(--academy); }
+  .ifl-path.dsml    { stroke: var(--dsml); }
+  .ifl-path.aiml    { stroke: var(--aiml); }
+
+  /* Travelling dot */
+  .ifl-traveller { opacity: 0; }
+  .ifl-traveller.active { opacity: 1; animation: ifl-travel 18s linear infinite; }
+  @keyframes ifl-travel { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
+
+  /* Node entrance */
+  .ifl-node { opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease, transform 0.5s ease; transform-origin: center; transform-box: fill-box; }
+  .ifl-node.visible { opacity: 1; transform: translateY(0); }
+  .ifl-node circle { transition: all 0.3s ease; }
+  .ifl-node:hover { cursor: pointer; }
+  .ifl-node:hover circle { r: 26; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.15)); }
+
+  /* Section dividers */
+  .ifl-phase-label { fill: var(--text3); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* Small legend below the map */
+  .ifl-map-legend { display: flex; justify-content: center; gap: 20px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .ifl-legend-pill { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); font-weight: 500; padding: 6px 14px; background: var(--bg2); border-radius: 100px; }
+  .ifl-legend-pill .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .ifl-legend-pill.academy .dot { background: var(--academy); }
+  .ifl-legend-pill.dsml    .dot { background: var(--dsml); }
+  .ifl-legend-pill.aiml    .dot { background: var(--aiml); }
+
+  @media (max-width: 900px) {
+    .ifl-section { padding: 24px 16px 28px; }
+    .ifl-node-label { font-size: 8px; }
+    .ifl-node-sub   { display: none; }
+    .ifl-node-team  { display: none; }
+  }
+
+  /* ══════════════════════════════════════
+     ANIMATION (a) — STAGGERED FADE-UP
+  ══════════════════════════════════════ */
+  .fade-up-stagger > * { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade-up-stagger.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+  .fade-up-stagger.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
+  .fade-up-stagger.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
+  .fade-up-stagger.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
+  .fade-up-stagger.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+
+  /* ══════════════════════════════════════
+     ANIMATION (c) — PHONE MOCKUP
+  ══════════════════════════════════════ */
+  .phone-card { opacity: 0; transform: translateX(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .phone-screen.animated .phone-card:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+  .phone-screen.animated .phone-card:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.45s; }
+  .phone-screen.animated .phone-card:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.6s; }
+
+  @keyframes banner-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); } 50% { box-shadow: 0 0 0 4px rgba(217,119,6,0.12); } }
+  .phone-screen.animated .phone-banner { animation: banner-pulse 2.4s ease-in-out infinite; animation-delay: 1.2s; }
+
+  .annot { opacity: 0; transform: translateX(-10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .mockup-annotations.animated .annot:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.15s; }
+  .mockup-annotations.animated .annot:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.35s; }
+  .mockup-annotations.animated .annot:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.55s; }
+
+  /* ══════════════════════════════════════
+     ANIMATION (d) — COUNT-UP NUMBERS
+  ══════════════════════════════════════ */
+  .count-num { font-variant-numeric: tabular-nums; }
+
+  /* ══════════════════════════════════════
+     ANIMATION (f) — HOVER MICRO-INTERACTIONS
+  ══════════════════════════════════════ */
+  .role-detail-card { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+  .role-detail-card:hover { transform: translateY(-3px) rotate(-0.3deg); box-shadow: var(--shadow-lg); }
+
+  .role-card { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+  .role-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: var(--shadow-lg); }
+
+  @keyframes badge-glow-a { 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); } 50% { box-shadow: 0 0 0 6px rgba(37,99,235,0.15); } }
+  @keyframes badge-glow-d { 0%,100% { box-shadow: 0 0 0 0 rgba(5,150,105,0); } 50% { box-shadow: 0 0 0 6px rgba(5,150,105,0.15); } }
+  @keyframes badge-glow-m { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); } 50% { box-shadow: 0 0 0 6px rgba(217,119,6,0.15); } }
+  .role-program-tag { transition: transform 0.3s ease; }
+  .role-card:hover .role-program-tag.academy { animation: badge-glow-a 1.4s ease-in-out infinite; transform: scale(1.05); }
+  .role-card:hover .role-program-tag.dsml    { animation: badge-glow-d 1.4s ease-in-out infinite; transform: scale(1.05); }
+  .role-card:hover .role-program-tag.aiml    { animation: badge-glow-m 1.4s ease-in-out infinite; transform: scale(1.05); }
+
+  @keyframes avatar-bounce { 0% { transform: scale(0.7); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .slack-msg-wrap.visible .slack-av { animation: avatar-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .team-tag, .career-program-tag, .ct-prog-tag { transition: transform 0.2s ease; }
+  .team-tag:hover, .career-program-tag:hover, .ct-prog-tag:hover { transform: scale(1.08); }
+
+  /* ══════════════════════════════════════
+     ANIMATION (h) — CAREER TIMELINE FILL
+  ══════════════════════════════════════ */
+  .ct-dot { transform: scale(0); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .ct-card.animated .ct-step:nth-child(1) .ct-dot { transform: scale(1); transition-delay: 0.1s; }
+  .ct-card.animated .ct-step:nth-child(2) .ct-dot { transform: scale(1); transition-delay: 0.3s; }
+  .ct-card.animated .ct-step:nth-child(3) .ct-dot { transform: scale(1); transition-delay: 0.5s; }
+  .ct-card.animated .ct-step:nth-child(4) .ct-dot { transform: scale(1); transition-delay: 0.7s; }
+  .ct-card.animated .ct-step:nth-child(5) .ct-dot { transform: scale(1); transition-delay: 0.9s; }
+
+  .ct-line { height: 0; transition: height 0.5s ease; background: var(--border); flex: none; width: 2px; }
+  .ct-card.animated .ct-step:nth-child(1) .ct-line { height: 100%; transition-delay: 0.25s; }
+  .ct-card.animated .ct-step:nth-child(2) .ct-line { height: 100%; transition-delay: 0.45s; }
+  .ct-card.animated .ct-step:nth-child(3) .ct-line { height: 100%; transition-delay: 0.65s; }
+  .ct-card.animated .ct-step:nth-child(4) .ct-line { height: 100%; transition-delay: 0.85s; }
+
+  .ct-content { opacity: 0; transform: translateX(-8px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .ct-card.animated .ct-step:nth-child(1) .ct-content { opacity: 1; transform: translateX(0); transition-delay: 0.2s; }
+  .ct-card.animated .ct-step:nth-child(2) .ct-content { opacity: 1; transform: translateX(0); transition-delay: 0.4s; }
+  .ct-card.animated .ct-step:nth-child(3) .ct-content { opacity: 1; transform: translateX(0); transition-delay: 0.6s; }
+  .ct-card.animated .ct-step:nth-child(4) .ct-content { opacity: 1; transform: translateX(0); transition-delay: 0.8s; }
+  .ct-card.animated .ct-step:nth-child(5) .ct-content { opacity: 1; transform: translateX(0); transition-delay: 1.0s; }
+
+  .ct-salary-fill { width: 0 !important; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .ct-card.animated .ct-salary-fill.academy { width: 85% !important; transition-delay: 1.1s; }
+  .ct-card.animated .ct-salary-fill.dsml    { width: 75% !important; transition-delay: 1.1s; }
+  .ct-card.animated .ct-salary-fill.aiml    { width: 100% !important; transition-delay: 1.1s; }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .ifl-path, .ifl-traveller, .ifl-node, .fade-up-stagger > *, .phone-card, .annot,
+    .ct-dot, .ct-line, .ct-content, .ct-salary-fill, .slack-msg-wrap, .role-card, .role-detail-card {
+      transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">Scaler <span>×</span> Swiggy</div>
+  <div class="nav-pills">
+    <a href="#team-academy" class="nav-pill academy">Academy Team</a>
+    <a href="#team-dsml"    class="nav-pill dsml">DSML Team</a>
+    <a href="#team-aiml"    class="nav-pill aiml">AIML Team</a>
+    <a href="#ch-career"    class="nav-pill grey">Career Paths</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero fade-up">
+  <div class="hero-eyebrow">🍊 A Scaler Story · Made by Sachit Malik</div>
+  <h1 class="hero-title">
+    What if <span class="accent-swiggy">Swiggy</span> was run entirely<br>
+    by <span class="accent-academy">coders</span>, <span class="accent-dsml">data scientists</span><br>
+    &amp; <span class="accent-aiml">AI engineers</span> from Scaler?
+  </h1>
+  <p class="hero-subtitle">A story-first guide to what Scaler Academy, DSML and AIML graduates actually do — their real roles, their daily lives, how they hand off work to each other, and why a company like Swiggy cannot run without all three.</p>
+  <div class="legend">
+    <div class="legend-item academy"><div class="legend-dot academy"></div>Academy — builds apps &amp; features</div>
+    <div class="legend-item dsml"><div class="legend-dot dsml"></div>DSML — reads data &amp; predicts</div>
+    <div class="legend-item aiml"><div class="legend-dot aiml"></div>AIML — builds the AI brain</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ APP MOCKUP ═══ -->
+<section class="fade-up">
+  <div class="mockup-section">
+    <div class="mockup-label">What Swiggy actually looks like</div>
+    <div class="mockup-title">Every pixel on this screen has a team behind it.</div>
+    <div class="mockup-sub">Tap any annotation to jump to that team's section and meet the people who built it.</div>
+    <div class="mockup-layout">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>Bengaluru ▾</span></div>
+          <div class="phone-search"><span style="font-size:12px;color:#ff5722;">⌕</span> Search for restaurants or dishes</div>
+          <div class="phone-banner">
+            <div class="phone-banner-title">✨ For You Right Now</div>
+            <div class="phone-banner-sub">Based on your taste · Updated 2 mins ago</div>
+          </div>
+          <div class="phone-section-head"><span>🔥 Trending near you</span><span style="color:#ff5722;font-size:10px;">See all</span></div>
+          <div class="phone-cards">
+            <div class="phone-card">
+              <div class="phone-card-img orange">🍛</div>
+              <div class="phone-card-body">
+                <div class="phone-card-name">Biryani Blues</div>
+                <div class="phone-card-sub">3.2 km · 28 min</div>
+                <div class="phone-card-rating">★ 4.6</div>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-card-img green">🥗</div>
+              <div class="phone-card-body">
+                <div class="phone-card-name">Green Theory</div>
+                <div class="phone-card-sub">1.8 km · 22 min</div>
+                <div class="phone-card-rating">★ 4.4</div>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-card-img yellow">🍕</div>
+              <div class="phone-card-body">
+                <div class="phone-card-name">Pizza Roma</div>
+                <div class="phone-card-sub">2.1 km · 35 min</div>
+                <div class="phone-card-rating">★ 4.2</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-section-head"><span>📍 Popular near you</span></div>
+          <div style="padding:0 10px 12px;font-size:9px;color:#9a9490;line-height:1.6;">Based on orders in Koramangala this week ·<br>Updated hourly by the DSML team</div>
+        </div>
+      </div>
+
+      <div class="mockup-annotations">
+        <div class="annot">
+          <div class="annot-dot academy"></div>
+          <div class="annot-body">
+            <div class="annot-label academy">Academy built this</div>
+            <div class="annot-title">The entire app interface</div>
+            <div class="annot-desc">Every screen, button, and animation — the status bar, search bar, restaurant cards, cart, checkout, tracking map — all coded by Academy engineers like Ananya and Arjun.</div>
+            <a class="annot-link academy" href="#team-academy">→ Meet the Academy team</a>
+          </div>
+        </div>
+        <div class="annot">
+          <div class="annot-dot aiml"></div>
+          <div class="annot-body">
+            <div class="annot-label aiml">AIML decides this</div>
+            <div class="annot-title">"For You Right Now" recommendations</div>
+            <div class="annot-desc">Meera's recommendation model computed this list in 40ms — your history, location, time of day, and weather all fed in. No human decided these rankings.</div>
+            <a class="annot-link aiml" href="#team-aiml">→ Meet the AIML team</a>
+          </div>
+        </div>
+        <div class="annot">
+          <div class="annot-dot dsml"></div>
+          <div class="annot-body">
+            <div class="annot-label dsml">DSML powers this</div>
+            <div class="annot-title">"Popular near you" tags + ETA</div>
+            <div class="annot-desc">Dev's data pipeline refreshes popularity tags every hour from real order data. Diya's prediction model calculates that "28 min" estimate from millions of past deliveries.</div>
+            <a class="annot-link dsml" href="#team-dsml">→ Meet the DSML team</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ANIMATED ORDER FLOW ═══ -->
+<section class="fade-up">
+  <div class="section-label">When you tap "Order Now" — who's responsible for what?</div>
+  <h2 class="section-title" style="margin-bottom:8px;">Every step of your order, one at a time.</h2>
+  <p class="section-desc">First, the big picture — all 13 steps of your order as a journey map. Then click through each step below for the full story.</p>
+
+  <!-- ILLUSTRATED OVERVIEW MAP -->
+  <div class="ifl-section">
+    <div class="ifl-header-row">
+      <div>
+        <div class="ifl-label">The journey map</div>
+        <div class="ifl-title">🍊 One order. Thirteen handoffs. Three teams.</div>
+      </div>
+    </div>
+    <div class="ifl-sub">Every step is colour-coded to the team responsible. Follow the orange dot as it travels the entire journey, from the moment you open the app to the next morning's review.</div>
+
+    <div class="ifl-map">
+      <svg class="ifl-svg" id="ifl-svg" viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ifl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#9a9490" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <radialGradient id="ifl-traveller-grad">
+            <stop offset="0%" stop-color="#ff5722" stop-opacity="1"/>
+            <stop offset="60%" stop-color="#ff5722" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Phase labels -->
+        <text class="ifl-phase-label" x="60" y="30">Phase 1 · You discover</text>
+        <text class="ifl-phase-label" x="60" y="200">Phase 2 · You order &amp; track</text>
+        <text class="ifl-phase-label" x="60" y="380">Phase 3 · Next morning</text>
+
+        <!-- PATH 1: Top row (left to right, steps 1-5) -->
+        <path class="ifl-path academy" d="M 100 80 Q 180 80 260 80" marker-end="url(#ifl-arrow)" stroke="#2563eb"/>
+        <path class="ifl-path aiml"    d="M 320 80 Q 400 80 480 80" marker-end="url(#ifl-arrow)" stroke="#d97706"/>
+        <path class="ifl-path dsml"    d="M 540 80 Q 620 80 700 80" marker-end="url(#ifl-arrow)" stroke="#059669"/>
+        <path class="ifl-path academy" d="M 760 80 Q 840 80 920 80" marker-end="url(#ifl-arrow)" stroke="#2563eb"/>
+        <path class="ifl-path aiml"    d="M 980 80 Q 1040 80 1040 100 Q 1040 130 1020 150" marker-end="url(#ifl-arrow)" stroke="#d97706"/>
+
+        <!-- PATH 2: Middle row (right to left, steps 6-10, continuing snake) -->
+        <path class="ifl-path academy" d="M 980 260 Q 900 260 820 260" marker-end="url(#ifl-arrow)" stroke="#2563eb"/>
+        <path class="ifl-path aiml"    d="M 760 260 Q 680 260 600 260" marker-end="url(#ifl-arrow)" stroke="#d97706"/>
+        <path class="ifl-path dsml"    d="M 540 260 Q 460 260 380 260" marker-end="url(#ifl-arrow)" stroke="#059669"/>
+        <path class="ifl-path academy" d="M 320 260 Q 240 260 160 260" marker-end="url(#ifl-arrow)" stroke="#2563eb"/>
+        <path class="ifl-path aiml"    d="M 100 260 Q 60 260 60 290 Q 60 320 80 340" marker-end="url(#ifl-arrow)" stroke="#d97706"/>
+
+        <!-- PATH 3: Bottom row (left to right, steps 11-13) -->
+        <path class="ifl-path dsml"    d="M 220 440 Q 340 440 460 440" marker-end="url(#ifl-arrow)" stroke="#059669"/>
+        <path class="ifl-path aiml"    d="M 520 440 Q 640 440 760 440" marker-end="url(#ifl-arrow)" stroke="#d97706"/>
+
+        <!-- Row 1 nodes -->
+        <g class="ifl-node" data-team="academy" data-i="0">
+          <circle cx="80" cy="80" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="80" y="85" text-anchor="middle" font-size="18">📱</text>
+          <text class="ifl-node-team" x="80" y="122" text-anchor="middle" fill="#2563eb">ACADEMY</text>
+          <text class="ifl-node-label" x="80" y="138" text-anchor="middle">Open app</text>
+        </g>
+        <g class="ifl-node" data-team="aiml" data-i="1">
+          <circle cx="290" cy="80" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+          <text x="290" y="85" text-anchor="middle" font-size="18">🧠</text>
+          <text class="ifl-node-team" x="290" y="122" text-anchor="middle" fill="#d97706">AIML</text>
+          <text class="ifl-node-label" x="290" y="138" text-anchor="middle">Ranked for you</text>
+        </g>
+        <g class="ifl-node" data-team="dsml" data-i="2">
+          <circle cx="510" cy="80" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="510" y="85" text-anchor="middle" font-size="18">📊</text>
+          <text class="ifl-node-team" x="510" y="122" text-anchor="middle" fill="#059669">DSML</text>
+          <text class="ifl-node-label" x="510" y="138" text-anchor="middle">Popular tags</text>
+        </g>
+        <g class="ifl-node" data-team="academy" data-i="3">
+          <circle cx="730" cy="80" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="730" y="85" text-anchor="middle" font-size="18">🛒</text>
+          <text class="ifl-node-team" x="730" y="122" text-anchor="middle" fill="#2563eb">ACADEMY</text>
+          <text class="ifl-node-label" x="730" y="138" text-anchor="middle">Browse &amp; cart</text>
+        </g>
+        <g class="ifl-node" data-team="aiml" data-i="4">
+          <circle cx="950" cy="80" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+          <text x="950" y="85" text-anchor="middle" font-size="18">🎟️</text>
+          <text class="ifl-node-team" x="950" y="122" text-anchor="middle" fill="#d97706">AIML</text>
+          <text class="ifl-node-label" x="950" y="138" text-anchor="middle">Abandonment</text>
+        </g>
+
+        <!-- Row 2 nodes (right to left) -->
+        <g class="ifl-node" data-team="academy" data-i="5">
+          <circle cx="1010" cy="260" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="1010" y="265" text-anchor="middle" font-size="18">💳</text>
+          <text class="ifl-node-team" x="1010" y="302" text-anchor="middle" fill="#2563eb">ACADEMY</text>
+          <text class="ifl-node-label" x="1010" y="318" text-anchor="middle">You pay</text>
+        </g>
+        <g class="ifl-node" data-team="aiml" data-i="6">
+          <circle cx="790" cy="260" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+          <text x="790" y="265" text-anchor="middle" font-size="18">🛵</text>
+          <text class="ifl-node-team" x="790" y="302" text-anchor="middle" fill="#d97706">AIML</text>
+          <text class="ifl-node-label" x="790" y="318" text-anchor="middle">Partner picked</text>
+        </g>
+        <g class="ifl-node" data-team="dsml" data-i="7">
+          <circle cx="570" cy="260" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="570" y="265" text-anchor="middle" font-size="18">⏱️</text>
+          <text class="ifl-node-team" x="570" y="302" text-anchor="middle" fill="#059669">DSML</text>
+          <text class="ifl-node-label" x="570" y="318" text-anchor="middle">ETA: 28 min</text>
+        </g>
+        <g class="ifl-node" data-team="academy" data-i="8">
+          <circle cx="350" cy="260" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="350" y="265" text-anchor="middle" font-size="18">📍</text>
+          <text class="ifl-node-team" x="350" y="302" text-anchor="middle" fill="#2563eb">ACADEMY</text>
+          <text class="ifl-node-label" x="350" y="318" text-anchor="middle">Live tracking</text>
+        </g>
+        <g class="ifl-node" data-team="aiml" data-i="9">
+          <circle cx="130" cy="260" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+          <text x="130" y="265" text-anchor="middle" font-size="18">🔒</text>
+          <text class="ifl-node-team" x="130" y="302" text-anchor="middle" fill="#d97706">AIML</text>
+          <text class="ifl-node-label" x="130" y="318" text-anchor="middle">Fraud check</text>
+        </g>
+
+        <!-- Row 3 nodes -->
+        <g class="ifl-node" data-team="dsml" data-i="10">
+          <circle cx="190" cy="440" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="190" y="445" text-anchor="middle" font-size="18">🌅</text>
+          <text class="ifl-node-team" x="190" y="482" text-anchor="middle" fill="#059669">DSML</text>
+          <text class="ifl-node-label" x="190" y="498" text-anchor="middle">Morning review</text>
+        </g>
+        <g class="ifl-node" data-team="aiml" data-i="11">
+          <circle cx="490" cy="440" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+          <text x="490" y="445" text-anchor="middle" font-size="18">🔄</text>
+          <text class="ifl-node-team" x="490" y="482" text-anchor="middle" fill="#d97706">AIML</text>
+          <text class="ifl-node-label" x="490" y="498" text-anchor="middle">Models retrained</text>
+        </g>
+        <g class="ifl-node" data-team="academy" data-i="12">
+          <circle cx="790" cy="440" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="790" y="445" text-anchor="middle" font-size="18">🚀</text>
+          <text class="ifl-node-team" x="790" y="482" text-anchor="middle" fill="#2563eb">ACADEMY</text>
+          <text class="ifl-node-label" x="790" y="498" text-anchor="middle">Features shipped</text>
+        </g>
+
+        <!-- Travelling orange dot (Swiggy colour) -->
+        <circle class="ifl-traveller" id="ifl-traveller" r="7" fill="#ff5722" style="offset-path: path('M 80 80 Q 180 80 290 80 Q 400 80 510 80 Q 620 80 730 80 Q 840 80 950 80 Q 1040 80 1040 170 Q 1040 260 1010 260 Q 900 260 790 260 Q 680 260 570 260 Q 460 260 350 260 Q 240 260 130 260 Q 60 260 60 350 Q 60 440 190 440 Q 340 440 490 440 Q 640 440 790 440');"/>
+        <circle class="ifl-traveller" id="ifl-traveller-glow" r="14" fill="url(#ifl-traveller-grad)" style="offset-path: path('M 80 80 Q 180 80 290 80 Q 400 80 510 80 Q 620 80 730 80 Q 840 80 950 80 Q 1040 80 1040 170 Q 1040 260 1010 260 Q 900 260 790 260 Q 680 260 570 260 Q 460 260 350 260 Q 240 260 130 260 Q 60 260 60 350 Q 60 440 190 440 Q 340 440 490 440 Q 640 440 790 440');"/>
+      </svg>
+    </div>
+
+    <div class="ifl-map-legend">
+      <div class="ifl-legend-pill academy"><span class="dot"></span>Academy — 5 steps</div>
+      <div class="ifl-legend-pill dsml"><span class="dot"></span>DSML — 3 steps</div>
+      <div class="ifl-legend-pill aiml"><span class="dot"></span>AIML — 5 steps</div>
+    </div>
+  </div>
+
+  <div class="afl-wrap">
+    <div class="afl-legend">
+      <div class="afl-legend-item"><span class="afl-legend-dot academy"></span>Academy — builds the screen or API</div>
+      <div class="afl-legend-item"><span class="afl-legend-dot aiml"></span>AIML — the AI makes a decision</div>
+      <div class="afl-legend-item"><span class="afl-legend-dot dsml"></span>DSML — predicts, measures, monitors</div>
+    </div>
+    <div class="afl-controls">
+      <button onclick="aflPrev()" id="afl-prev-btn">← Back</button>
+      <div class="afl-progress"><div class="afl-progress-fill" id="afl-fill"></div></div>
+      <span class="afl-counter" id="afl-counter">Step 1 of 13</span>
+      <button onclick="aflNext()" id="afl-next-btn">Next →</button>
+    </div>
+    <div id="afl-stages"></div>
+    <div class="afl-nav">
+      <div class="afl-dots" id="afl-dots"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SCENE-SETTER ═══ -->
+<section class="fade-up">
+  <div class="section-label">Before we begin</div>
+  <h2 class="section-title">Let's set the scene.</h2>
+  <p class="section-desc">It's a Monday morning in Bengaluru. You open Swiggy, order your masala dosa, and it arrives in 28 minutes. Simple on the outside. Behind that one order, dozens of people and hundreds of decisions happened invisibly.</p>
+  <div class="dark-banner">
+    <div class="dark-banner-inner">
+      <div class="swiggy-badge">🏢 Scaler-Swiggy: A Virtual Company</div>
+      <h3>Three kinds of Scaler graduates. One company. One mission.</h3>
+      <p>Imagine every single person who makes that food delivery happen — the engineer who built the checkout, the data scientist who predicted demand, the AI engineer whose model picked the right restaurant — all of them studied at Scaler.</p>
+    </div>
+  </div>
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-val s count-num" data-target="500" data-suffix="M+">500M+</div><div class="metric-label">Orders on Swiggy per year</div></div>
+    <div class="metric-card"><div class="metric-val a">Academy</div><div class="metric-label">Builds the apps &amp; features users touch</div></div>
+    <div class="metric-card"><div class="metric-val d">DSML</div><div class="metric-label">Reads data &amp; predicts what happens next</div></div>
+    <div class="metric-card"><div class="metric-val m">AIML</div><div class="metric-label">Builds the AI brain making decisions automatically</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH1 — THREE TEAMS OVERVIEW ═══ -->
+<section id="ch-meet" class="fade-up">
+  <div class="section-label">Chapter 01</div>
+  <h2 class="section-title">Three teams. One company. Every role connected.</h2>
+  <p class="section-desc">Swiggy isn't run by one type of person. It's built on three distinct teams — each with their own specialists, their own daily work, and their own way of making the product better.</p>
+
+  <div class="roles-grid fade-up">
+    <div class="role-card">
+      <div class="role-card-header academy">
+        <div class="role-bg-letter academy">A</div>
+        <div class="role-avatar">👩‍💻</div>
+        <div class="role-program-tag academy">Academy Team</div>
+        <div class="role-name">The Builders</div>
+        <div class="role-title">4 roles · Software engineers who build what users see and use</div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-quote">"We build the roads. Everyone else drives on them."</div>
+        <div class="skill-chips">
+          <span class="skill-chip academy">SDE-1 / SDE-2</span>
+          <span class="skill-chip academy">Backend Engineer</span>
+          <span class="skill-chip academy">DevOps / SRE</span>
+          <span class="skill-chip academy">Engineering Manager</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-header dsml">
+        <div class="role-bg-letter dsml">D</div>
+        <div class="role-avatar">📊</div>
+        <div class="role-program-tag dsml">DSML Team</div>
+        <div class="role-name">The Analysts</div>
+        <div class="role-title">4 roles · Data experts who read numbers and guide decisions</div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-quote">"We turn Swiggy's data into the next smart decision."</div>
+        <div class="skill-chips">
+          <span class="skill-chip dsml">Data Analyst</span>
+          <span class="skill-chip dsml">Business Analyst</span>
+          <span class="skill-chip dsml">Data Scientist</span>
+          <span class="skill-chip dsml">ML Engineer</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-header aiml">
+        <div class="role-bg-letter aiml">M</div>
+        <div class="role-avatar">🤖</div>
+        <div class="role-program-tag aiml">AIML Team</div>
+        <div class="role-name">The AI Engineers</div>
+        <div class="role-title">4 roles · Specialists who build and own AI systems end-to-end</div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-quote">"We build the brain. The decisions happen without a human."</div>
+        <div class="skill-chips">
+          <span class="skill-chip aiml">ML Engineer</span>
+          <span class="skill-chip aiml">AI Engineer</span>
+          <span class="skill-chip aiml">MLOps Engineer</span>
+          <span class="skill-chip aiml">Applied Scientist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-bottom:12px;">What each Scaler program actually trains you for — in plain English</div>
+  <div class="accordion fade-up">
+    <div class="acc-item">
+      <button class="acc-trigger"><span class="acc-trigger-left"><span class="acc-dot academy"></span>Academy — "I want to build apps and products people use"</span><span class="acc-chevron">▼</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <p>You learn how to build software that real people use. Websites, apps, APIs — the stuff you can see and click. Think of it as learning carpentry, but for digital products. Academy engineers at Swiggy build the checkout page, the restaurant listing, the "track your order" screen — everything users touch.</p>
+        <p>The program is roughly 12 months. It works best if you already have some basic coding exposure.</p>
+        <div class="acc-meta">
+          <div class="acc-meta-item"><strong>Duration:</strong> ~12 months</div>
+          <div class="acc-meta-item"><strong>First job:</strong> SDE-1, Backend Dev, Full Stack Engineer</div>
+          <div class="acc-meta-item"><strong>Starting salary:</strong> ₹14–20 LPA</div>
+        </div>
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><span class="acc-trigger-left"><span class="acc-dot dsml"></span>DSML — "I want to work with data and help make business decisions"</span><span class="acc-chevron">▼</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <p>You learn to read data like a detective reads clues. You find patterns, predict what will happen, and tell the business what to do. The DSML team at Swiggy answers: "Are we losing customers in Pune?" or "Which restaurants should we push in the 7–9pm window?"</p>
+        <p>You can start from zero — no prior coding background needed. The beginner track starts from Excel and builds up over 16–20 months.</p>
+        <div class="acc-meta">
+          <div class="acc-meta-item"><strong>Duration:</strong> 14–20 months</div>
+          <div class="acc-meta-item"><strong>First job:</strong> Data Analyst, Business Analyst, Data Scientist</div>
+          <div class="acc-meta-item"><strong>Starting salary:</strong> ₹8–15 LPA</div>
+        </div>
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><span class="acc-trigger-left"><span class="acc-dot aiml"></span>AIML — "I want to build the actual AI — not just use it"</span><span class="acc-chevron">▼</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <p>You build the AI system itself. The model that runs automatically and makes decisions without any human involved. The AIML team at Swiggy owns the recommendation engine, delivery routing AI, the customer support chatbot — all running millions of times a day.</p>
+        <p>Specialist path — needs 2+ years prior coding experience. 13 months. Highest salary ceiling of the three.</p>
+        <div class="acc-meta">
+          <div class="acc-meta-item"><strong>Duration:</strong> 13 months</div>
+          <div class="acc-meta-item"><strong>First job:</strong> AI Engineer, ML Engineer, MLOps Engineer</div>
+          <div class="acc-meta-item"><strong>Starting salary:</strong> ₹20–35 LPA → Senior: ₹1.5CR+</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ACADEMY TEAM ═══ -->
+<section id="team-academy" class="fade-up">
+  <div class="section-label">The Academy Team</div>
+  <h2 class="section-title">The builders — four roles, one mission.</h2>
+  <p class="section-desc">The Academy team builds every screen, button, and server that makes Swiggy work. Without them, there's no app. No checkout. No order tracking. Everything the other teams build lives inside the infrastructure Academy creates.</p>
+
+  <div class="team-header academy fade-up">
+    <div class="team-header-bg academy">A</div>
+    <div class="team-header-inner">
+      <div class="team-tag academy">Academy · Scaler</div>
+      <div class="team-header-title">Academy Team at Swiggy</div>
+      <div class="team-header-desc">Four specialisations under one roof. Together they own the entire technology layer — from the pixel on your phone screen to the server handling your payment. The DSML and AIML teams depend on everything Academy builds.</div>
+    </div>
+  </div>
+
+  <div class="team-roles-grid fade-up">
+    <div class="role-detail-card">
+      <div class="rdc-header academy">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar academy">👩‍💻</div><div><div class="rdc-name">Ananya</div><div class="rdc-title">Software Engineer — Consumer App</div></div></div>
+          <div class="rdc-salary academy">₹14–28 LPA</div>
+        </div>
+        <div class="rdc-quote">"Every button you tap, every screen you see — that's my code. I'm the closest person to the actual user."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Ananya does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Builds new features — the menu page, the cart, the checkout, the "track my order" screen</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Fixes bugs when something breaks — a button that doesn't work, a screen that loads slowly</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Reviews code from junior engineers and mentors them on best practices</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Works with Meera's AIML team to connect AI model outputs to the UI users see</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool academy">React / React Native</span><span class="rdc-tool academy">Node.js</span><span class="rdc-tool academy">REST APIs</span><span class="rdc-tool academy">Git</span><span class="rdc-tool academy">TypeScript</span>
+        </div>
+      </div>
+      <button class="rdc-expand-btn" onclick="toggleTuesday(this)">📅 See a real Tuesday for Ananya <span class="exp-chevron">▼</span></button>
+      <div class="rdc-tuesday">
+        <div class="rdc-tuesday-inner">
+          <div class="rdc-tuesday-label">Tuesday, 9:30 AM — Ananya's actual screen</div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">9:31 AM</div><div class="rdc-tuesday-what">Opens VS Code. Pulls latest code from Git. Sees 3 PR review requests from junior engineers — adds them to her morning queue.<div class="cmd">git pull origin main</div></div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">10:15 AM</div><div class="rdc-tuesday-what">Picks up a bug ticket: "Restaurant images not loading on slow 3G." Opens Chrome DevTools, throttles network to 3G, reproduces. Finds the issue — images aren't lazy-loaded. Writes the fix in 20 minutes.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">11:00 AM</div><div class="rdc-tuesday-what">Reviews Meera's API spec for the new recommendation endpoint. Leaves a comment: "Response time needs to be under 60ms or it'll block the homepage render." Back-and-forth in Slack follows.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">2:30 PM</div><div class="rdc-tuesday-what">Deploys her fix to staging. Writes a test that verifies images load in under 2 seconds on 3G. Green. Opens a pull request.<div class="cmd">npm run test:perf</div></div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">4:00 PM</div><div class="rdc-tuesday-what">Senior engineer approves PR. Merges to main. The fix goes to 200M users in Rohan's next deployment window at 7 PM.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header academy">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar academy">⚙️</div><div><div class="rdc-name">Arjun</div><div class="rdc-title">Backend Engineer — Payments &amp; Orders</div></div></div>
+          <div class="rdc-salary academy">₹16–32 LPA</div>
+        </div>
+        <div class="rdc-quote">"Users never see my work. But if I make a mistake, 10 lakh people can't pay for their food."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Arjun does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Builds and maintains the payment processing engine — every transaction, handled securely</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Designs databases that store and retrieve millions of orders per day without slowing down</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Builds the APIs that connect Swiggy to banks, payment gateways (Razorpay, UPI), and partners</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Adds event tracking — every click and tap logs data for Dev's DSML analysis</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool academy">Java / Go</span><span class="rdc-tool academy">PostgreSQL</span><span class="rdc-tool academy">Redis</span><span class="rdc-tool academy">Kafka</span><span class="rdc-tool academy">Microservices</span>
+        </div>
+      </div>
+      <button class="rdc-expand-btn" onclick="toggleTuesday(this)">📅 See a real Tuesday for Arjun <span class="exp-chevron">▼</span></button>
+      <div class="rdc-tuesday">
+        <div class="rdc-tuesday-inner">
+          <div class="rdc-tuesday-label">Tuesday — Arjun's actual day</div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">9:00 AM</div><div class="rdc-tuesday-what">Opens the payments dashboard. Checks overnight error rates. Spots a 0.3% spike in UPI timeout errors between 2–3 AM. Not critical but worth investigating.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">10:30 AM</div><div class="rdc-tuesday-what">Traces the UPI timeouts to a third-party payment gateway that had a 90-second outage. Writes a post-mortem doc with a recommendation: add a fallback to a second gateway provider.<div class="cmd">SELECT * FROM payments WHERE status='timeout' AND created_at BETWEEN '02:00' AND '03:00'</div></div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">1:00 PM</div><div class="rdc-tuesday-what">Adds event-tracking to the new Group Order feature Ananya built — so Dev can later analyse how many people actually use it and where they drop off.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">3:30 PM</div><div class="rdc-tuesday-what">Joins a load-testing session. Simulates 50,000 concurrent checkouts. Database query takes 800ms — too slow. Adds a database index. Query drops to 12ms.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header academy">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar academy">🛠️</div><div><div class="rdc-name">Rohan</div><div class="rdc-title">DevOps / SRE — Infrastructure &amp; Reliability</div></div></div>
+          <div class="rdc-salary academy">₹18–35 LPA</div>
+        </div>
+        <div class="rdc-quote">"I make sure the app doesn't fall over on IPL Final night. The whole company depends on my team being invisible."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Rohan does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Manages the cloud servers (AWS / GCP) hosting Swiggy's entire app — 99.99% uptime</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Builds automated deployment pipelines — when Ananya writes code, Rohan's system tests and deploys it safely</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Sets up monitoring and alerts — the moment something breaks, Rohan's dashboard screams before users notice</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Pre-scales servers before big events so traffic spikes don't cause crashes</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool academy">Kubernetes</span><span class="rdc-tool academy">Docker</span><span class="rdc-tool academy">Terraform</span><span class="rdc-tool academy">AWS / GCP</span><span class="rdc-tool academy">Prometheus</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header academy">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar academy">🗂️</div><div><div class="rdc-name">Priya</div><div class="rdc-title">Engineering Manager — Checkout &amp; Payments</div></div></div>
+          <div class="rdc-salary academy">₹40–70 LPA</div>
+        </div>
+        <div class="rdc-quote">"I used to write code all day. Now the decisions I make affect the output of twelve engineers."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Priya does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Leads a team of 8–12 engineers — hiring, mentoring, unblocking, growing people</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Translates product requirements into a technical roadmap the team can execute</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Runs sprint planning — decides what gets built this fortnight and what waits</div>
+          <div class="rdc-task"><span class="rdc-task-bullet academy">→</span>Bridges Academy with the DSML and AIML teams — aligning on shared APIs and timelines</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool academy">System Design</span><span class="rdc-tool academy">Jira / Notion</span><span class="rdc-tool academy">Architecture Review</span><span class="rdc-tool academy">People Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-collab-strip fade-up">
+    <div class="tcs-title">How the Academy team connects to everyone else</div>
+    <div class="tcs-sub">Academy's work is the foundation — but they depend on the other teams to make it meaningful.</div>
+    <div class="tcs-row"><span class="tcs-dot academy"></span><div class="tcs-text"><strong>Academy → DSML:</strong> Arjun's event-tracking code logs every user action. Dev queries this data to find patterns. Without Arjun's logs, Dev has nothing to analyse.</div></div>
+    <div class="tcs-row"><span class="tcs-dot academy"></span><div class="tcs-text"><strong>Academy → AIML:</strong> Ananya builds the UI that shows Meera's AI recommendations and the API endpoint that calls the model in real time. Without Ananya, Meera's model exists but nobody sees its output.</div></div>
+    <div class="tcs-row"><span class="tcs-dot academy"></span><div class="tcs-text"><strong>Academy ← DSML:</strong> Dev shares that the new Group Order feature is seeing 60% abandonment on the sharing step. Ananya's team uses this to reprioritise and redesign that step.</div></div>
+    <div class="tcs-row"><span class="tcs-dot academy"></span><div class="tcs-text"><strong>Academy ← AIML:</strong> Meera's model needs to respond in under 40ms. Rohan builds the infra to make that possible. Without the DevOps setup, the AI is too slow to be useful.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ DSML TEAM ═══ -->
+<section id="team-dsml" class="fade-up">
+  <div class="section-label">The DSML Team</div>
+  <h2 class="section-title">The analysts — four roles, one mission.</h2>
+  <p class="section-desc">The DSML team reads Swiggy's data the way a doctor reads a patient's chart. They find what's wrong, predict what comes next, and tell the rest of the company what to do about it.</p>
+
+  <div class="team-header dsml fade-up">
+    <div class="team-header-bg dsml">D</div>
+    <div class="team-header-inner">
+      <div class="team-tag dsml">DSML · Scaler</div>
+      <div class="team-header-title">DSML Team at Swiggy</div>
+      <div class="team-header-desc">From raw numbers to business decisions. Four roles cover the full journey — analysts who describe the past, scientists who predict the future, engineers who build the ML models, and strategists who connect data to company goals.</div>
+    </div>
+  </div>
+
+  <div class="team-roles-grid fade-up">
+    <div class="role-detail-card">
+      <div class="rdc-header dsml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar dsml">🔍</div><div><div class="rdc-name">Divya</div><div class="rdc-title">Data Analyst — Operations &amp; Growth</div></div></div>
+          <div class="rdc-salary dsml">₹8–14 LPA</div>
+        </div>
+        <div class="rdc-quote">"Something breaks in the numbers before it breaks in the product. My job is to notice before anyone else does."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Divya does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Writes SQL queries to pull and slice Swiggy's order data — by city, cuisine, time slot, restaurant rating</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Builds and maintains live dashboards for leadership — total orders, revenue, avg delivery time, NPS</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Investigates anomalies — "Why did Hyderabad orders drop 18% on Wednesday?" — with a root cause report</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Tracks weekly KPIs and flags deviations before the review meeting</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool dsml">SQL</span><span class="rdc-tool dsml">Excel / Sheets</span><span class="rdc-tool dsml">Tableau / Metabase</span><span class="rdc-tool dsml">Python (basic)</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header dsml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar dsml">📈</div><div><div class="rdc-name">Dev</div><div class="rdc-title">Business Analyst — Experiments &amp; Strategy</div></div></div>
+          <div class="rdc-salary dsml">₹12–20 LPA</div>
+        </div>
+        <div class="rdc-quote">"Before we roll out any big change, I design the test that tells us if it actually works — or if we're just fooling ourselves."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Dev does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Designs and monitors A/B tests — splitting users 50/50 to compare new feature vs old experience</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Interprets results and presents a clear recommendation: "Ship it", "Don't ship it", "Test this variant"</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Works with product and engineering teams to identify what to test next</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Builds segment analysis — which type of user benefits most from a feature</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool dsml">Python / Pandas</span><span class="rdc-tool dsml">Statistics</span><span class="rdc-tool dsml">A/B Testing</span><span class="rdc-tool dsml">SQL</span><span class="rdc-tool dsml">Mixpanel</span>
+        </div>
+      </div>
+      <button class="rdc-expand-btn" onclick="toggleTuesday(this)">📅 See a real Tuesday for Dev <span class="exp-chevron">▼</span></button>
+      <div class="rdc-tuesday">
+        <div class="rdc-tuesday-inner">
+          <div class="rdc-tuesday-label">Tuesday — Dev's actual day</div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">9:30 AM</div><div class="rdc-tuesday-what">Reviews results of last week's A/B test: "New restaurant card design vs old." Runs a t-test to confirm statistical significance. Result: new card has 7% higher click-through rate. P-value: 0.003. It's real.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">11:00 AM</div><div class="rdc-tuesday-what">Writes the recommendation doc: "Ship new card design to 100%." Sends to product team with full data. Decision made in 10 minutes — no guessing.<div class="cmd">scipy.stats.ttest_ind(control_ctr, variant_ctr)</div></div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">2:00 PM</div><div class="rdc-tuesday-what">Gets a Slack from Meera: "Can you prep training data for the new cuisine-affinity model? Need last 6 months of orders, cleaned." Dev writes an Airflow pipeline to do this automatically every week going forward.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">4:30 PM</div><div class="rdc-tuesday-what">Updates the weekly leadership dashboard with this week's numbers. Adds a new chart: "Orders by first-time vs repeat users by city." The CEO will see this tomorrow morning.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header dsml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar dsml">🧪</div><div><div class="rdc-name">Diya</div><div class="rdc-title">Data Scientist — Forecasting &amp; Prediction</div></div></div>
+          <div class="rdc-salary dsml">₹18–32 LPA</div>
+        </div>
+        <div class="rdc-quote">"Anyone can tell you what happened yesterday. I tell you what will happen tomorrow — with a confidence interval."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Diya does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Builds predictive models — forecasting demand by city for the next 7 days, predicting churn</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Trains and validates ML models using supervised and unsupervised learning techniques</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Provides cleaned, labelled datasets to Meera's AIML team for deep learning model training</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Works with Arjun to build data pipelines that collect and clean data automatically</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool dsml">Python / Scikit-learn</span><span class="rdc-tool dsml">XGBoost</span><span class="rdc-tool dsml">Jupyter</span><span class="rdc-tool dsml">Feature Engineering</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header dsml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar dsml">🔧</div><div><div class="rdc-name">Dhruv</div><div class="rdc-title">ML Engineer — Pricing &amp; Demand Models</div></div></div>
+          <div class="rdc-salary dsml">₹20–38 LPA</div>
+        </div>
+        <div class="rdc-quote">"Diya builds the model in a notebook. I take it out of the notebook and make it run in production for real users."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Dhruv does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Takes Diya's research models and engineers them for production — fast, reliable, scalable</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Builds the dynamic pricing model adjusting delivery fees based on rain, demand, availability</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Writes data pipelines that feed fresh data into models automatically every hour</div>
+          <div class="rdc-task"><span class="rdc-task-bullet dsml">→</span>Sits at the intersection of DSML and AIML — closely collaborates with both Diya and Meera daily</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool dsml">Python / Airflow</span><span class="rdc-tool dsml">Spark</span><span class="rdc-tool dsml">MLflow</span><span class="rdc-tool dsml">SQL + dbt</span><span class="rdc-tool dsml">Feature Stores</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-collab-strip fade-up">
+    <div class="tcs-title">How the DSML team connects to everyone else</div>
+    <div class="tcs-sub">Data flows from Academy's infrastructure → into DSML's analysis → back out as decisions for the whole company.</div>
+    <div class="tcs-row"><span class="tcs-dot dsml"></span><div class="tcs-text"><strong>DSML → Academy:</strong> Dev spots that 42% of users abandon checkout on the address-selection step. Ananya's team reprioritises to fix that screen next sprint.</div></div>
+    <div class="tcs-row"><span class="tcs-dot dsml"></span><div class="tcs-text"><strong>DSML → AIML:</strong> Diya prepares 2 years of cleaned, labelled order history. Meera uses it as training data for the next recommendation model version.</div></div>
+    <div class="tcs-row"><span class="tcs-dot dsml"></span><div class="tcs-text"><strong>DSML ← Academy:</strong> Arjun's event-tracking logs every user interaction. Without this raw data, Divya and Dev have nothing to query or analyse.</div></div>
+    <div class="tcs-row"><span class="tcs-dot dsml"></span><div class="tcs-text"><strong>DSML ← AIML:</strong> Meera's model makes predictions. Dev designs the A/B test to verify whether those predictions are actually improving revenue — not just model accuracy metrics.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ AIML TEAM ═══ -->
+<section id="team-aiml" class="fade-up">
+  <div class="section-label">The AIML Team</div>
+  <h2 class="section-title">The AI engineers — four roles, one mission.</h2>
+  <p class="section-desc">The AIML team builds the intelligence layer of Swiggy. Not AI features — AI systems. The difference: a feature is something a human could do manually. A system is something that runs 10 million times a day and no human could possibly do.</p>
+
+  <div class="team-header aiml fade-up">
+    <div class="team-header-bg aiml">M</div>
+    <div class="team-header-inner">
+      <div class="team-tag aiml">AIML · Scaler</div>
+      <div class="team-header-title">AIML Team at Swiggy</div>
+      <div class="team-header-desc">The highest-specialisation team in the building. They build the recommendation engine, the delivery routing AI, the customer support chatbot, and the fraud detection system. Each role requires deep technical expertise and 2+ years of prior coding experience to even start.</div>
+    </div>
+  </div>
+
+  <div class="team-roles-grid fade-up">
+    <div class="role-detail-card">
+      <div class="rdc-header aiml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar aiml">🤖</div><div><div class="rdc-name">Meera</div><div class="rdc-title">ML Engineer — Recommendations &amp; Search</div></div></div>
+          <div class="rdc-salary aiml">₹22–40 LPA</div>
+        </div>
+        <div class="rdc-quote">"My model runs 10 million times a day. Every time you open Swiggy, it's already decided what you want before you've thought about it."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Meera does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds and iterates on the restaurant recommendation model — ranking 200+ restaurants for each user in real time</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Trains deep learning models on user behaviour data — clicks, scroll depth, order history, reorders</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Monitors model health dashboards daily — accuracy, latency, fairness across cities and cuisines</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Runs offline experiments (comparing model versions on historical data) before pushing to production</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool aiml">PyTorch / TensorFlow</span><span class="rdc-tool aiml">Collaborative Filtering</span><span class="rdc-tool aiml">Embeddings</span><span class="rdc-tool aiml">Python</span><span class="rdc-tool aiml">FAISS</span>
+        </div>
+      </div>
+      <button class="rdc-expand-btn" onclick="toggleTuesday(this)">📅 See a real Tuesday for Meera <span class="exp-chevron">▼</span></button>
+      <div class="rdc-tuesday">
+        <div class="rdc-tuesday-inner">
+          <div class="rdc-tuesday-label">Tuesday — Meera's actual screen and day</div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">9:15 AM</div><div class="rdc-tuesday-what">Opens her model monitoring dashboard. Overnight, the recommendation model ran 9.2M times. Average latency: 38ms. Accuracy: 74.1%. Tier-2 city performance is still lagging at 68.3% — she flags this as today's priority.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">10:00 AM</div><div class="rdc-tuesday-what">Starts a new training experiment with Dev's freshly cleaned data. Changes the model to give more weight to "local popularity" signals for Tier-2 users.<div class="cmd">python train.py --experiment rec_v12_tier2 --epochs 30</div></div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">10:05 AM</div><div class="rdc-tuesday-what">Training starts. Progress bar appears. This will run for ~3 hours. She switches tasks: reviews the offline evaluation results from yesterday's experiment (rec_v11). Not good enough.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">1:30 PM</div><div class="rdc-tuesday-what">rec_v12_tier2 finishes. Tier-2 accuracy: 71.8%. Better. Submits for A/B test. Manya's MLOps pipeline will deploy it to 5% of Tier-2 traffic by tomorrow morning automatically.</div></div>
+          <div class="rdc-tuesday-item"><div class="rdc-tuesday-time">3:00 PM</div><div class="rdc-tuesday-what">Joins a call with Ananya. The "For You Right Now" section on the homepage is rendering the API response too slowly on the frontend. They align on a contract: model returns top-10 results with scores, Ananya caches for 2 minutes on her side.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header aiml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar aiml">💬</div><div><div class="rdc-name">Mihir</div><div class="rdc-title">AI Engineer — Customer Support &amp; Chatbots</div></div></div>
+          <div class="rdc-salary aiml">₹25–45 LPA</div>
+        </div>
+        <div class="rdc-quote">"200 humans used to handle support complaints. My chatbot handles 80% of them now. The humans handle the hard ones — which is better for everyone."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Mihir does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds and maintains Swiggy's AI-powered customer support chatbot using LLMs</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Uses RAG (Retrieval-Augmented Generation) to teach the AI Swiggy's refund policies and SOPs</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Evaluates chatbot quality — does it resolve issues? Does it frustrate users? Iterates on prompts</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds AI agents that can autonomously initiate refunds or escalate to a human — without any trigger</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool aiml">LLMs (GPT / Gemini)</span><span class="rdc-tool aiml">RAG</span><span class="rdc-tool aiml">LangChain</span><span class="rdc-tool aiml">Prompt Engineering</span><span class="rdc-tool aiml">Vector DBs</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header aiml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar aiml">🏗️</div><div><div class="rdc-name">Manya</div><div class="rdc-title">MLOps Engineer — Model Infra &amp; Deployment</div></div></div>
+          <div class="rdc-salary aiml">₹24–42 LPA</div>
+        </div>
+        <div class="rdc-quote">"Meera builds the model. I build the highway it drives on. Without me, her model sits in a notebook forever and never reaches a single user."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Manya does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds the CI/CD pipelines for ML models — automated systems that test, version, and deploy safely</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Manages model serving infrastructure — servers that respond to 10 million calls per day in under 40ms</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Monitors model performance in production — accuracy, latency, drift detection</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds feature stores — centralised places where all teams access the same cleaned ML features</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool aiml">Kubeflow</span><span class="rdc-tool aiml">MLflow</span><span class="rdc-tool aiml">Docker / K8s</span><span class="rdc-tool aiml">Model Monitoring</span><span class="rdc-tool aiml">Feature Stores</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-detail-card">
+      <div class="rdc-header aiml">
+        <div class="rdc-top">
+          <div class="rdc-person"><div class="rdc-avatar aiml">🔬</div><div><div class="rdc-name">Manav</div><div class="rdc-title">Applied Scientist — Delivery Routing &amp; ETA</div></div></div>
+          <div class="rdc-salary aiml">₹35–75 LPA</div>
+        </div>
+        <div class="rdc-quote">"How do you route 50,000 deliveries simultaneously, in real time, accounting for traffic, prep time, and rider capacity? That's my job."</div>
+      </div>
+      <div class="rdc-body">
+        <div class="rdc-section-label">What Manav does every day</div>
+        <div class="rdc-tasks">
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Designs and trains the delivery routing algorithm — assigning the right partner to the right order at the right moment</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Builds the ETA prediction model — trained on millions of past deliveries</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Uses reinforcement learning — the model gets rewarded for on-time deliveries, penalised for late ones</div>
+          <div class="rdc-task"><span class="rdc-task-bullet aiml">→</span>Publishes internal research and drives architectural decisions for the entire AIML team</div>
+        </div>
+        <div class="rdc-section-label">Tools &amp; skills</div>
+        <div class="rdc-tools">
+          <span class="rdc-tool aiml">Reinforcement Learning</span><span class="rdc-tool aiml">Graph Neural Nets</span><span class="rdc-tool aiml">Optimisation</span><span class="rdc-tool aiml">PyTorch</span><span class="rdc-tool aiml">Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-collab-strip fade-up">
+    <div class="tcs-title">How the AIML team connects to everyone else</div>
+    <div class="tcs-sub">AIML is the highest-leverage team — their models affect millions of users. But they can't do it alone.</div>
+    <div class="tcs-row"><span class="tcs-dot aiml"></span><div class="tcs-text"><strong>AIML → Academy:</strong> Meera's recommendation model outputs a ranked list. Ananya's frontend reads it and renders it on your screen. Manya's infra makes it respond in 40ms.</div></div>
+    <div class="tcs-row"><span class="tcs-dot aiml"></span><div class="tcs-text"><strong>AIML → DSML:</strong> Meera produces model predictions. Dev (DSML) designs and measures the A/B test verifying whether those predictions are actually improving revenue.</div></div>
+    <div class="tcs-row"><span class="tcs-dot aiml"></span><div class="tcs-text"><strong>AIML ← DSML:</strong> Diya prepares 2 years of cleaned, labelled order history. Without that training data, Meera has nothing to train on. Data quality determines model quality.</div></div>
+    <div class="tcs-row"><span class="tcs-dot aiml"></span><div class="tcs-text"><strong>AIML ← Academy:</strong> Rohan's DevOps infrastructure hosts all of Manya's model serving containers. Arjun's backend logs the real-time order signals Manav's routing model needs every second.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH2 — DAY IN THE LIFE ═══ -->
+<section id="ch-day" class="fade-up">
+  <div class="section-label">Chapter 02</div>
+  <h2 class="section-title">Monday, 9:00 AM. All twelve log in.</h2>
+  <p class="section-desc">With twelve people across three teams, a Monday at Scaler-Swiggy is loud and fast. Let's follow the three team leads — Ananya, Dev, and Meera — through a full day.</p>
+
+  <div class="story-section fade-up">
+    <div class="story-header">
+      <div class="story-header-top"><div class="story-chapter-tag">Full Day Timeline</div></div>
+      <div class="story-header-title">A Monday at Scaler-Swiggy, from standup to shutdown.</div>
+      <div class="story-header-sub">Follow the work — and notice how one person's output becomes another person's input.</div>
+    </div>
+    <div class="story-timeline">
+      <div class="story-beat">
+        <div class="story-beat-icon all">☀️</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who all">09:00 AM — All Three</div>
+          <div class="story-beat-title">Morning standup — 15 minutes, everyone together</div>
+          <div class="story-beat-text">Ananya, Dev, and Meera share: "What did I finish? What am I doing today? Is anything blocked?" This is the one time in the day all three roles are in the same room. Decisions made here ripple through the rest of the day.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon academy">👩‍💻</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who academy">09:30 AM — Ananya · Academy</div>
+          <div class="story-beat-title">Building the new "Group Order" feature</div>
+          <div class="story-beat-text">Ananya writes code for a new feature: friends should be able to order from the same cart. She builds the backend (the invisible engine storing the data) and the frontend (the buttons and screens users see). She tests it to make sure it doesn't break when 1,000 people use it at once.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon dsml">📊</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who dsml">09:30 AM — Dev · DSML</div>
+          <div class="story-beat-title">Investigating last week's order drop in Delhi</div>
+          <div class="story-beat-text">Dev writes a SQL query: <em>"Show me all orders from Delhi between 7–9 PM last week, sorted by restaurant rating."</em> The answer comes back in 3 seconds. Orders from one neighbourhood dropped 40% on Thursday. A new competitor opened nearby. Recommendation: <strong>"Let's offer a ₹50 coupon in that area for 2 weeks."</strong></div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon aiml">🤖</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who aiml">09:30 AM — Meera · AIML</div>
+          <div class="story-beat-title">Retraining the restaurant ranking model</div>
+          <div class="story-beat-text">Meera checks her overnight logs. Her AI model ran 8 million times since yesterday. She spots a problem: the model is underperforming in Tier-2 cities. She starts retraining it with fresh data — like showing a student hundreds of new exam papers so they get smarter. This takes 4 hours to run.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon all">🍱</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who all">12:30 PM — All Three</div>
+          <div class="story-beat-title">Lunch. Ordered on Swiggy. Obviously.</div>
+          <div class="story-beat-text">Ananya orders from the new Thai place. Dev checks whether Swiggy shows it as a top result. Meera notices it was recommended to her too: <em>"The model is working."</em> They laugh about it over lunch.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon all">⚡</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who all">5:00 PM — All Three — The most important meeting of the day</div>
+          <div class="story-beat-title">Cross-team sync — where the magic happens</div>
+          <div class="story-beat-text">Dev shares the Delhi order drop finding. Meera says: <em>"Can we use that data to surface more local restaurants?"</em> Ananya says: <em>"I can build a 'Local Favourites' section on the homepage."</em> <strong>This is the chain reaction.</strong> One insight from Dev → becomes a model tweak by Meera → becomes a new feature by Ananya. This is how Swiggy improves every single week.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon all">🌙</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who all">7:00 PM — End of day</div>
+          <div class="story-beat-title">Ship it.</div>
+          <div class="story-beat-text">Ananya's Group Order code goes live. Dev's dashboard is approved. Meera's model finishes training. Tomorrow they'll do it again, slightly smarter than today.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH3 — THE CRISIS ═══ -->
+<section id="ch-crisis" class="fade-up">
+  <div class="section-label">Chapter 03</div>
+  <h2 class="section-title">Tuesday 7:45 PM. The app breaks. Everyone panics.</h2>
+  <p class="section-desc">Nothing tests a team like a production incident — when the real, live app stops working for real users. This is where the three roles work together under the most pressure.</p>
+
+  <div class="story-section fade-up">
+    <div class="story-header">
+      <div class="story-header-top"><div class="story-chapter-tag">🚨 P0 Incident — IPL Final Night</div></div>
+      <div class="story-header-title">It's IPL Finals night. Orders are 5× normal. The checkout is crashing.</div>
+      <div class="story-header-sub">7:44 PM — payment page starts timing out. Orders are failing. Twitter is exploding. The CEO messages: "P0. All hands."</div>
+    </div>
+    <div class="story-timeline">
+      <div class="story-beat">
+        <div class="story-beat-icon dsml">📊</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who dsml">Step 1 — Dev · DSML</div>
+          <div class="story-beat-title">"How bad is it, exactly?"</div>
+          <div class="story-beat-text">Dev runs a query in 4 minutes: <strong>42,000 failed orders. ₹1.2 crore in lost revenue. Mumbai and Delhi worst hit.</strong> He posts this in the incident Slack channel. Now the CEO can decide — send notifications? Offer coupons? Dev gives them the data to act on.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon academy">👩‍💻</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who academy">Step 2 — Ananya · Academy</div>
+          <div class="story-beat-title">"Find what broke and where."</div>
+          <div class="story-beat-text">Ananya pulls up server logs and traces the error. <strong>The database is rejecting connections because too many people are hitting it at once. The door is too small for the crowd.</strong> She knows the fix: increase the connection pool limit.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon aiml">🤖</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who aiml">Step 3 — Meera · AIML</div>
+          <div class="story-beat-title">"Can the AI help right now?"</div>
+          <div class="story-beat-text">Meera runs her traffic prediction model: <strong>23 minutes to stabilise.</strong> She also updates her recommendation model to stop surfacing restaurants with long queues — fewer recommendations means fewer database calls, buying Ananya more time.</div>
+        </div>
+      </div>
+      <div class="story-beat">
+        <div class="story-beat-icon all">✅</div>
+        <div class="story-beat-body">
+          <div class="story-beat-who all">8:12 PM — Fixed. Together.</div>
+          <div class="story-beat-title">Ananya deploys the fix. Dev confirms recovery. Meera's model normalises.</div>
+          <div class="story-beat-text">Ananya pushes the fix — connection pool increased from 100 to 500. Error rates fall to near zero in 3 minutes. Dev confirms: <strong>order success rate back to 99.1%.</strong> IPL Final starts at 8:15. Most people got their snacks. Very close call.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="visual-break fade-up">
+    <div class="visual-break-inner">
+      <div class="visual-break-quote">"In a crisis, Academy finds what broke, DSML tells you how bad it is, and AIML predicts when it will be fixed. You need all three to survive a P0."</div>
+      <div class="visual-break-attr">— How it actually works inside every major tech company</div>
+    </div>
+  </div>
+
+  <div class="slack-wrap fade-up">
+    <div class="slack-header">
+      <div>
+        <span class="slack-channel"># incident-p0-ipl-finals</span>
+        <span class="slack-channel-sub">Swiggy Engineering</span>
+      </div>
+      <div class="slack-live-badge">● LIVE</div>
+    </div>
+    <div class="slack-body" id="slack-body">
+      <div class="slack-msg-wrap" id="sm0">
+        <div class="slack-msg-inner">
+          <div class="slack-av dsml">📊</div>
+          <div><div class="slack-meta"><span class="slack-name dsml">Dev · DSML</span><span class="slack-time-label">7:51 PM</span></div><div class="slack-bubble">Confirmed: 42K failed orders in last 30 mins. Mumbai (18K), Delhi (14K) worst affected. Revenue impact ~₹1.2Cr. Error spike began 7:44 PM, correlates with traffic doubling post-match announcement.</div></div>
+        </div>
+      </div>
+      <div class="slack-msg-wrap" id="sm1">
+        <div class="slack-msg-inner">
+          <div class="slack-av academy">👩‍💻</div>
+          <div><div class="slack-meta"><span class="slack-name academy">Ananya · Academy</span><span class="slack-time-label">7:53 PM</span></div><div class="slack-bubble">Found it. DB connection pool maxed at 100. Need to bump to 500 and add a retry queue. Give me 12 mins for fix + deploy.</div></div>
+        </div>
+      </div>
+      <div class="slack-msg-wrap" id="sm2">
+        <div class="slack-msg-inner">
+          <div class="slack-av aiml">🤖</div>
+          <div><div class="slack-meta"><span class="slack-name aiml">Meera · AIML</span><span class="slack-time-label">7:55 PM</span></div><div class="slack-bubble">Traffic model says load peaks in 8 mins then should decline naturally. I've temporarily capped recommendations to restaurants with &lt;5 min queue to reduce DB calls. Should help bridge the gap.</div></div>
+        </div>
+      </div>
+      <div class="slack-msg-wrap" id="sm3">
+        <div class="slack-msg-inner">
+          <div class="slack-av academy">👩‍💻</div>
+          <div><div class="slack-meta"><span class="slack-name academy">Ananya · Academy</span><span class="slack-time-label">8:09 PM</span></div><div class="slack-bubble">Deploy pushed. Watching metrics... error rate dropping... 80%... 50%... 15%... 3%... 🟢 All clear. Checkout stable.</div></div>
+        </div>
+      </div>
+      <div class="slack-msg-wrap" id="sm4">
+        <div class="slack-msg-inner">
+          <div class="slack-av dsml">📊</div>
+          <div><div class="slack-meta"><span class="slack-name dsml">Dev · DSML</span><span class="slack-time-label">8:13 PM</span></div><div class="slack-bubble">Order success rate back to 99.1%. Full recovery. I'll prep a post-mortem by tomorrow — root cause, timeline, and a recommendation to pre-scale servers before major sporting events going forward.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slack-controls">
+      <button class="slack-play-btn" id="slack-btn" onclick="playSlack()">▶ Play the incident</button>
+      <span class="slack-hint" id="slack-hint">Watch the messages appear in real time, one by one</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH4 — THE BIG LAUNCH ═══ -->
+<section id="ch-launch" class="fade-up">
+  <div class="section-label">Chapter 04</div>
+  <h2 class="section-title">Six weeks later. "Swiggy Predict" launches.</h2>
+  <p class="section-desc">Swiggy wants an AI that predicts what you want before you even open the menu. Here's the before and after — and exactly how a 6-week project gets built, week by week, role by role.</p>
+
+  <div class="ba-wrap fade-up">
+    <div class="ba-header">
+      <div style="font-size:28px;">📱</div>
+      <div class="ba-header-text">
+        <h3>Swiggy homepage: before and after "Swiggy Predict"</h3>
+        <p>See what users actually experienced before this feature shipped — and what changed.</p>
+      </div>
+    </div>
+    <div class="ba-tabs">
+      <button class="ba-tab active" onclick="baSwitch(this,'before')">Before — The old homepage</button>
+      <button class="ba-tab" onclick="baSwitch(this,'after')">After — With Swiggy Predict</button>
+    </div>
+
+    <div class="ba-panel active" id="ba-before">
+      <div class="ba-phone">
+        <div class="ba-phone-screen">
+          <div class="ba-phone-status"><span>9:41</span><span>Swiggy</span></div>
+          <div class="ba-phone-section">All restaurants</div>
+          <div class="ba-phone-cards">
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🍕</div><div><div class="ba-phone-card-name">Pizza Roma</div><div class="ba-phone-card-sub">35 min · 4.2★</div></div></div>
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🍛</div><div><div class="ba-phone-card-name">Biryani Blues</div><div class="ba-phone-card-sub">28 min · 4.6★</div></div></div>
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🥗</div><div><div class="ba-phone-card-name">Green Theory</div><div class="ba-phone-card-sub">22 min · 4.4★</div></div></div>
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🍜</div><div><div class="ba-phone-card-name">Noodle Bar</div><div class="ba-phone-card-sub">40 min · 4.1★</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ba-detail">
+        <h4>The old experience — same list for everyone</h4>
+        <p>Before Swiggy Predict, the homepage showed the same ranked list of restaurants to every user in the same area — sorted by a basic mix of rating, distance, and delivery time. It worked. But it didn't know you.</p>
+        <div class="ba-bullets">
+          <div class="ba-bullet"><span class="ba-bullet-icon">😐</span><div>Pizza at the top at 8 PM on a Friday — even if you've never ordered pizza in your life</div></div>
+          <div class="ba-bullet"><span class="ba-bullet-icon">😐</span><div>No personalisation by time of day, weather, or past behaviour</div></div>
+          <div class="ba-bullet"><span class="ba-bullet-icon">😐</span><div>Users had to scroll to find their preferred cuisines — slower to order</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-panel" id="ba-after">
+      <div class="ba-phone">
+        <div class="ba-phone-screen">
+          <div class="ba-phone-status"><span>9:41</span><span>Swiggy</span></div>
+          <div class="ba-phone-for-you">
+            <div class="ba-phone-for-you-label">✨ For You Right Now — 8 PM Friday</div>
+            <div class="ba-phone-for-you-sub">AI picks · Based on your taste</div>
+          </div>
+          <div class="ba-phone-cards">
+            <div class="ba-phone-card ba-phone-highlight"><div class="ba-phone-card-icon">🍛</div><div><div class="ba-phone-card-name">Biryani Blues</div><div class="ba-phone-card-sub">28 min · You order this 3×/month</div></div></div>
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🍜</div><div><div class="ba-phone-card-name">Noodle Bar</div><div class="ba-phone-card-sub">40 min · 4.1★ · Comfort food</div></div></div>
+            <div class="ba-phone-card"><div class="ba-phone-card-icon">🍕</div><div><div class="ba-phone-card-name">Pizza Roma</div><div class="ba-phone-card-sub">35 min · 4.2★</div></div></div>
+          </div>
+          <div style="padding:4px 8px 8px;font-size:8px;color:#9a9490;">Ranked by Meera's AI · Updated every 2 mins</div>
+        </div>
+      </div>
+      <div class="ba-detail">
+        <h4>The new experience — it already knows</h4>
+        <p>Swiggy Predict puts a personalised "For You Right Now" section at the top of every user's homepage. It knows it's Friday evening, that this user loves biryani, and that they tend to order comfort food on rainy days.</p>
+        <div class="ba-bullets">
+          <div class="ba-bullet"><span class="ba-bullet-icon">✅</span><div>Your most-ordered restaurant shows first — with context ("you order this 3×/month")</div></div>
+          <div class="ba-bullet"><span class="ba-bullet-icon">✅</span><div>Time-aware: different recommendations at 8 AM vs 8 PM, weekday vs weekend</div></div>
+          <div class="ba-bullet"><span class="ba-bullet-icon">✅</span><div>Weather-aware: rainy Friday night? Comfort food moves up</div></div>
+        </div>
+        <div class="ba-result">
+          <div class="ba-result-label">Results after 2-week A/B test (Dev's measurement)</div>
+          <div class="ba-result-stats">
+            <div class="ba-stat"><div class="ba-stat-val count-num" data-target="19" data-prefix="+" data-suffix="%">+19%</div><div class="ba-stat-lbl">More orders</div></div>
+            <div class="ba-stat"><div class="ba-stat-val count-num" data-target="31" data-suffix="%">31%</div><div class="ba-stat-lbl">Faster checkout</div></div>
+            <div class="ba-stat"><div class="ba-stat-val count-num" data-target="0.4" data-prefix="+" data-suffix="★" data-decimals="1">+0.4★</div><div class="ba-stat-lbl">App rating</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-section fade-up">
+    <div class="flow-title">How it got built — week by week</div>
+    <div class="flow-sub">Three people. Six weeks. Meera built the brain, Ananya built the face, Dev proved it worked.</div>
+    <div class="flow-journey">
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag dsml">Week 1 · Dev</div><div class="flow-step-title">Finding the patterns</div><div class="flow-step-desc">Dev digs into 2 years of order history. Biryani up 31% on cold days. Desserts spike 44% on Friday nights. These become Meera's training signals.</div></div></div>
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag aiml">Week 2–3 · Meera</div><div class="flow-step-title">Building the model</div><div class="flow-step-desc">Trains on Dev's signals. 40 experiments. Best model: 3× better than random. Input: time, weather, history. Output: your top 5 restaurants right now.</div></div></div>
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag academy">Week 3–4 · Ananya</div><div class="flow-step-title">Building what users see</div><div class="flow-step-desc">"For You Right Now" section: cards, animations, API connecting homepage to Meera's model. The model answers in 40ms.</div></div></div>
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag dsml">Week 4–5 · Dev</div><div class="flow-step-title">Running the A/B test</div><div class="flow-step-desc">50% see the new section, 50% don't. Dev tracks order rate, time-to-checkout, app rating. Runs for 2 weeks. No guessing.</div></div></div>
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag aiml">Week 5 · Meera</div><div class="flow-step-title">Optimising</div><div class="flow-step-desc">Model is slow on weak internet. Meera compresses it — smaller, same accuracy. This is model optimisation. Latency drops from 80ms to 38ms.</div></div></div>
+      <div class="flow-step"><div class="flow-step-inner"><div class="flow-step-tag all">Week 6 · All</div><div class="flow-step-title">100% launch</div><div class="flow-step-desc">+19% orders. 31% faster checkout. Ananya flips the flag. 200 million users. Three people. Six weeks. One great product.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH5 — HOW THEY WORK TOGETHER ═══ -->
+<section id="ch-collab" class="fade-up">
+  <div class="section-label">Chapter 05</div>
+  <h2 class="section-title">The invisible chain. How each role feeds the next.</h2>
+  <p class="section-desc">None of them can fully succeed without the others. Think of a three-legged stool — remove any leg and it falls. This is why companies hire all three, and why Scaler designed three programs, not one.</p>
+
+  <div class="collab-intro fade-up">
+    <div class="collab-intro-title">What each role needs from the other two</div>
+    <div class="collab-intro-sub">Every arrow in this table represents a real, daily handoff between people at a company like Swiggy.</div>
+    <div class="handoff-grid">
+      <div class="handoff-card">
+        <div class="handoff-pair"><span class="handoff-from dsml">DSML</span><span class="handoff-arrow">→</span><span class="handoff-to aiml">AIML</span></div>
+        <div class="handoff-title">What Dev gives Meera</div>
+        <div class="handoff-items">
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Cleaned, labelled training data for her models</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Statistical signals — which patterns are real vs noise</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Business context — which metric matters most to grow</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>A/B test results to validate model improvements</div>
+        </div>
+      </div>
+      <div class="handoff-card">
+        <div class="handoff-pair"><span class="handoff-from aiml">AIML</span><span class="handoff-arrow">→</span><span class="handoff-to academy">Academy</span></div>
+        <div class="handoff-title">What Meera gives Ananya</div>
+        <div class="handoff-items">
+          <div class="handoff-item"><span class="handoff-bullet">·</span>A trained model with a clear API — call it, get a result</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Performance guarantees — responds in under 40ms</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Intelligent automation for features that needed humans</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Fraud detection, spam filtering, moderation in background</div>
+        </div>
+      </div>
+      <div class="handoff-card">
+        <div class="handoff-pair"><span class="handoff-from academy">Academy</span><span class="handoff-arrow">→</span><span class="handoff-to dsml">DSML</span></div>
+        <div class="handoff-title">What Ananya gives Dev</div>
+        <div class="handoff-items">
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Data pipelines that collect and store all user behaviour</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Event tracking — every tap, scroll, and click logged correctly</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Experiment infrastructure — the code that runs A/B tests</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Dashboards and internal tools Dev uses to query data</div>
+        </div>
+      </div>
+      <div class="handoff-card">
+        <div class="handoff-pair"><span class="handoff-from academy">Academy</span><span class="handoff-arrow">→</span><span class="handoff-to aiml">AIML</span></div>
+        <div class="handoff-title">What Ananya gives Meera</div>
+        <div class="handoff-items">
+          <div class="handoff-item"><span class="handoff-bullet">·</span>The servers and infrastructure that run Meera's models</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>The API endpoints that expose models to the rest of the app</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>The UI that shows AI-generated results to real users</div>
+          <div class="handoff-item"><span class="handoff-bullet">·</span>Monitoring dashboards so Meera can see model health</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CH6 — CAREER PATHS ═══ -->
+<section id="ch-career" class="fade-up">
+  <div class="section-label">Chapter 06</div>
+  <h2 class="section-title">Where does this story lead? Your career, five years out.</h2>
+  <p class="section-desc">Here's what the journey looks like for each path — not just the titles, but what changes at each stage: the problems you solve, the decisions you own, and what you're worth.</p>
+
+  <div class="career-timeline fade-up">
+    <!-- ACADEMY -->
+    <div class="ct-card">
+      <div class="ct-header academy">
+        <div class="ct-prog-tag academy">Academy</div>
+        <div class="ct-name">Ananya's Path</div>
+        <div class="ct-subtitle">From first line of code to leading a team</div>
+      </div>
+      <div class="ct-body">
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot academy"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge academy">Year 1</div><div class="ct-role">SDE-1</div><div class="ct-what">Fix bugs. Build small features under guidance. Learn how real production code works. Every day something breaks and you figure out why.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot academy"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge academy">Year 2</div><div class="ct-role">SDE-1 (strong)</div><div class="ct-what">Own a full feature end-to-end. Design, build, test, ship — without someone holding your hand. Your PRs get approved faster now.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot academy"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge academy">Year 3</div><div class="ct-role">SDE-2</div><div class="ct-what">Lead a squad of 3–4 engineers. Design systems, not just features. You're in the room when architecture decisions get made.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot academy"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge academy">Year 5</div><div class="ct-role">Senior SDE / Tech Lead</div><div class="ct-what">Own an entire product area. Your technical decisions affect millions of users. You're the person junior engineers come to with hard problems.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot academy"></div></div>
+          <div class="ct-content"><div class="ct-year-badge academy">Beyond</div><div class="ct-role">Engineering Manager → CTO</div><div class="ct-what">The path forks: technical leadership (Principal Engineer) or people leadership (EM, VP Eng). Both pay well.</div></div>
+        </div>
+        <div class="ct-salary-bar">
+          <div class="ct-salary-label"><span>₹14L (Year 1)</span><span>₹70L+ (Senior)</span></div>
+          <div class="ct-salary-track"><div class="ct-salary-fill academy" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DSML -->
+    <div class="ct-card">
+      <div class="ct-header dsml">
+        <div class="ct-prog-tag dsml">DSML</div>
+        <div class="ct-name">Dev's Path</div>
+        <div class="ct-subtitle">From first SQL query to data strategy</div>
+      </div>
+      <div class="ct-body">
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot dsml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge dsml">Year 1</div><div class="ct-role">Data Analyst</div><div class="ct-what">Pull reports. Build dashboards. Answer "what happened?" questions. Your SQL gets 10× faster by the end of the year.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot dsml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge dsml">Year 2</div><div class="ct-role">Business Analyst</div><div class="ct-what">Run A/B tests. Own a metric. Start influencing product decisions with data. Transition from "reporting what happened" to "recommending what to do."</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot dsml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge dsml">Year 3</div><div class="ct-role">Data Scientist</div><div class="ct-what">Build ML models, not just queries. Predict churn, forecast demand, find patterns nobody asked you to find. Your work now affects strategy.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot dsml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge dsml">Year 5</div><div class="ct-role">Senior Data Scientist</div><div class="ct-what">Lead a data team. Set the analytical agenda. The CEO asks you what the numbers mean — and you know before they finish the question.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot dsml"></div></div>
+          <div class="ct-content"><div class="ct-year-badge dsml">Beyond</div><div class="ct-role">Head of Analytics → CDO</div><div class="ct-what">Chief Data Officer, VP Data, Head of Analytics at a unicorn. The data function reports to you.</div></div>
+        </div>
+        <div class="ct-salary-bar">
+          <div class="ct-salary-label"><span>₹8L (Analyst)</span><span>₹65L+ (Senior)</span></div>
+          <div class="ct-salary-track"><div class="ct-salary-fill dsml" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AIML -->
+    <div class="ct-card">
+      <div class="ct-header aiml">
+        <div class="ct-prog-tag aiml">AIML</div>
+        <div class="ct-name">Meera's Path</div>
+        <div class="ct-subtitle">From first trained model to AI architect</div>
+      </div>
+      <div class="ct-body">
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot aiml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge aiml">Year 1</div><div class="ct-role">Junior ML Engineer</div><div class="ct-what">Assist on model building. Monitor production models. Write evaluation code. Learn what "model drift" means by watching it happen in real time.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot aiml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge aiml">Year 2</div><div class="ct-role">ML Engineer</div><div class="ct-what">Own a model end-to-end — training, deployment, monitoring, retraining. The recommendation model is yours now. If it breaks at 2 AM, you get the alert.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot aiml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge aiml">Year 3</div><div class="ct-role">Senior ML / MLOps</div><div class="ct-what">Build the infrastructure other ML engineers use. Feature stores, training pipelines, model registries. You're the one who makes the whole team faster.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot aiml"></div><div class="ct-line"></div></div>
+          <div class="ct-content"><div class="ct-year-badge aiml">Year 5</div><div class="ct-role">AI Architect / Applied Scientist</div><div class="ct-what">Design full AI systems from scratch. Your architecture decisions affect what the product can do at all. You write internal research papers.</div></div>
+        </div>
+        <div class="ct-step">
+          <div class="ct-left"><div class="ct-dot aiml"></div></div>
+          <div class="ct-content"><div class="ct-year-badge aiml">Beyond</div><div class="ct-role">Head of AI → Chief AI Officer</div><div class="ct-what">The highest salary ceiling of the three paths. ₹1.5CR+ for the best Applied Scientists and AI Architects.</div></div>
+        </div>
+        <div class="ct-salary-bar">
+          <div class="ct-salary-label"><span>₹20L (Junior)</span><span>₹1.5CR+ (Architect)</span></div>
+          <div class="ct-salary-track"><div class="ct-salary-fill aiml" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE QUIZ -->
+  <div class="quiz-wrap fade-up" id="quiz-section">
+    <div class="quiz-title">Which program is actually right for you?</div>
+    <div class="quiz-sub">3 questions. Personalised answer. Takes 60 seconds.</div>
+
+    <div id="quiz-screen">
+      <div class="quiz-progress-dots" id="quiz-dots">
+        <div class="quiz-pdot active"></div>
+        <div class="quiz-pdot"></div>
+        <div class="quiz-pdot"></div>
+      </div>
+      <div class="quiz-q-label" id="quiz-q-label">Question 1 of 3</div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="quiz-result-tag" id="qr-tag"></div>
+      <div class="quiz-result-title" id="qr-title"></div>
+      <div class="quiz-result-why" id="qr-why"></div>
+      <div class="quiz-not-rows" id="qr-not"></div>
+      <button class="quiz-restart" onclick="quizRestart()">↺ Start over</button>
+    </div>
+  </div>
+
+  <div class="summary-card fade-up">
+    <div class="summary-card-title">The honest one-paragraph answer</div>
+    <p><strong>Academy</strong> is the broadest bet — the most job openings, the fastest path to getting hired, and the largest talent market in India. If you want to build something users touch every day, this is it.</p>
+    <p><strong>DSML</strong> is the most accessible entry point — you can start with zero coding background and grow to senior scientist over time. If you love understanding why things happen and predicting what comes next, this is it.</p>
+    <p><strong>AIML</strong> is the specialist play — fewer roles, harder entry (needs 2+ years of experience), but the highest salary ceiling of the three. If you want to be the person who actually builds the AI — not just uses it — this is it.</p>
+    <p>The question is never <em>"which is the best program."</em> It's always: <em>"which job does this specific person actually want to wake up and do every day?"</em></p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">Scaler × Swiggy — Virtual Company Story</div>
+  <div class="footer-note">Made by Sachit Malik · Based on scaler3aiml.netlify.app · scaler3dsml.netlify.app · scaler3academy.netlify.app</div>
+</footer>
+
+<script>
+  /* ── SCROLL PROGRESS ── */
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  /* ── ACCORDION ── */
+  document.querySelectorAll('.acc-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── FADE-UP ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── SMOOTH NAV ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ── EXPAND TUESDAY DRAWERS ── */
+  function toggleTuesday(btn) {
+    btn.classList.toggle('open');
+    const drawer = btn.nextElementSibling;
+    drawer.classList.toggle('open');
+  }
+
+  /* ── BEFORE/AFTER TABS ── */
+  function baSwitch(tab, id) {
+    document.querySelectorAll('.ba-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.ba-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('ba-' + id).classList.add('active');
+  }
+
+  /* ── ANIMATED SLACK ── */
+  let slackPlayed = false;
+  function playSlack() {
+    if (slackPlayed) {
+      document.querySelectorAll('.slack-msg-wrap').forEach(m => m.classList.remove('visible'));
+      slackPlayed = false;
+      document.getElementById('slack-btn').textContent = '▶ Play again';
+      document.getElementById('slack-hint').textContent = 'Watch the messages appear in real time';
+    }
+    const msgs = document.querySelectorAll('.slack-msg-wrap');
+    const delays = [0, 1400, 2600, 4800, 6400];
+    msgs.forEach((m, i) => {
+      setTimeout(() => { m.classList.add('visible'); }, delays[i]);
+    });
+    setTimeout(() => {
+      slackPlayed = true;
+      document.getElementById('slack-btn').textContent = '↺ Replay';
+      document.getElementById('slack-hint').textContent = 'Crisis resolved in 22 minutes. All three teams.';
+    }, 7200);
+    document.getElementById('slack-btn').textContent = '...';
+  }
+
+  /* ── ANIMATED ORDER FLOW ── */
+  const AFL_STEPS = [
+    { team:`academy`, icon:`📱`, title:`You open the app`, desc:`Every button, screen, and animation you see was hand-crafted by Academy engineers. Ananya's team writes the code, Rohan's team keeps the servers running.`, insight:`<strong>Without Academy:</strong> There is no app. No screen to open. Nothing for the AI to show you.` },
+    { team:`aiml`, icon:`🧠`, title:`Restaurants ranked for you`, desc:`In 40 milliseconds, Meera's recommendation model has already read your order history, current location, time of day, and today's weather — and ranked 200+ restaurants specifically for you.`, insight:`<strong>Without AIML:</strong> Everyone in your area sees the same list, sorted by rating. The person who loves biryani and the person who loves pizza get identical screens.` },
+    { team:`dsml`, icon:`📊`, title:`"Popular Near You" tags`, desc:`Those popularity tags on each restaurant are powered by Dev's data pipeline — which queries real order data every hour and updates the tags automatically. No human makes this decision.`, insight:`<strong>Without DSML:</strong> Tags would be static, manual, and wrong. You'd see "popular" restaurants that haven't had a good review in 6 months.` },
+    { team:`academy`, icon:`🛒`, title:`You browse and add to cart`, desc:`The menu page, item photos, allergen info, quantity controls, the running total in the cart icon — every interaction is a piece of code Arjun's backend team wrote and maintains.`, insight:`<strong>Without Academy:</strong> You can't browse, you can't add, you can't see what you're ordering. The AI model is useless without the interface it feeds into.` },
+    { team:`aiml`, icon:`🎟️`, title:`Cart abandonment caught`, desc:`Mihir's model detects — in real time — that you're about to close the app without ordering. It automatically fires a ₹30 coupon. No human triggered this. The model decided it was worth the discount to save the sale.`, insight:`<strong>Without AIML:</strong> Swiggy loses that sale. Studies show 70%+ of carts get abandoned. AI turns many of those into completed orders.` },
+    { team:`academy`, icon:`💳`, title:`You place the order`, desc:`The payment screen, UPI integration, "order confirmed" animation, the bill summary — Arjun's payments team built and hardened every line of this code. It handles crores of rupees every day without error.`, insight:`<strong>Without Academy:</strong> You can't pay. The entire journey collapses at the last step. This is why payment reliability is the most critical engineering responsibility.` },
+    { team:`aiml`, icon:`🛵`, title:`Delivery partner assigned`, desc:`Manav's routing model selects the right delivery partner in under a second — considering proximity, their current load, and the restaurant's prep time. This runs for every single order placed.`, insight:`<strong>Without AIML:</strong> A human dispatcher would need to manually assign each delivery. At Swiggy's scale, that's physically impossible.` },
+    { team:`dsml`, icon:`⏱️`, title:`"Arrives in 28 minutes"`, desc:`That ETA is Diya's prediction model — trained on millions of historical deliveries, calibrated to traffic patterns, weather, and kitchen queue length. It's usually right within 2 minutes.`, insight:`<strong>Without DSML:</strong> Either a fixed estimate ("45 mins always") or no estimate at all. Either way, user trust drops significantly.` },
+    { team:`academy`, icon:`📍`, title:`Live order tracking`, desc:`The animated map, the moving delivery partner pin, the distance countdown ("Ravi is 500m away") — Ananya's team built real-time location updates that fire every 10 seconds.`, insight:`<strong>Without Academy:</strong> You order and wait blindly. No idea if food is 2 minutes away or 20. User anxiety spikes, support tickets flood in.` },
+    { team:`aiml`, icon:`🔒`, title:`Fraud checked silently`, desc:`While your food is being prepared, Meera's fraud detection model has silently reviewed your transaction — checking for unusual patterns. If anything is flagged, the order is held before it processes.`, insight:`<strong>Without AIML:</strong> Fraudulent orders process normally. Restaurants prepare food that was never going to be paid for. Swiggy absorbs the loss.` },
+    { team:`dsml`, icon:`🌅`, title:`Next morning's review`, desc:`The next morning, Divya's dashboard automatically surfaces overnight metrics — total orders, average delivery time, city-by-city performance. The CEO reads this before their first coffee.`, insight:`<strong>Without DSML:</strong> Nobody knows if yesterday was a good day or a bad day until someone manually counts. Decisions are made on gut feel instead of evidence.` },
+    { team:`aiml`, icon:`🔄`, title:`Models retrained overnight`, desc:`Manya's MLOps pipeline automatically collected last night's data, fed it into Meera's recommendation model, retrained it, ran offline evaluation, and queued a deployment. By 6 AM, the AI is already smarter than yesterday.`, insight:`<strong>Without AIML MLOps:</strong> The model trained in January gets stale. New restaurants never appear in recommendations. New trends go undetected.` },
+    { team:`academy`, icon:`🚀`, title:`New feature shipped`, desc:`While you slept, Rohan's automated deployment pipeline ran Ananya's code through testing and pushed it live to 200M users. A bug fix you'll never notice. A performance improvement you'll never feel — but you'll benefit from.`, insight:`<strong>Without Academy DevOps:</strong> Every update requires downtime. Features take weeks to ship instead of hours. The product stagnates.` }
+  ];
+
+  let aflCur = 0;
+
+  function aflRender() {
+    const s = AFL_STEPS[aflCur];
+    const total = AFL_STEPS.length;
+
+    document.getElementById('afl-counter').textContent = 'Step ' + (aflCur+1) + ' of ' + total;
+    document.getElementById('afl-fill').style.width = ((aflCur+1)/total*100) + '%';
+    document.getElementById('afl-prev-btn').disabled = aflCur === 0;
+    document.getElementById('afl-next-btn').disabled = aflCur === total - 1;
+
+    const teamMap = { academy:'team-academy', dsml:'team-dsml', aiml:'team-aiml' };
+    const teamLabel = { academy:'Academy', dsml:'DSML', aiml:'AIML' };
+
+    document.getElementById('afl-stages').innerHTML = `
+      <div class="afl-stage active">
+        <div class="afl-step-card ${s.team}">
+          <div class="afl-team-badge ${s.team}">${teamLabel[s.team]}</div>
+          <div class="afl-step-icon">${s.icon}</div>
+          <div class="afl-step-title">${s.title}</div>
+          <div class="afl-step-desc">${s.desc}</div>
+          <div class="afl-step-insight ${s.team}">${s.insight}</div>
+          <a class="afl-goto ${s.team}" href="#${teamMap[s.team]}">→ Meet the ${teamLabel[s.team]} team</a>
+        </div>
+      </div>`;
+
+    const dotsEl = document.getElementById('afl-dots');
+    dotsEl.innerHTML = AFL_STEPS.map((_,i) => `<div class="afl-dot${i===aflCur?' active':i<aflCur?' done':''}" onclick="aflJump(${i})"></div>`).join('');
+  }
+
+  function aflNext() { if (aflCur < AFL_STEPS.length-1) { aflCur++; aflRender(); } }
+  function aflPrev() { if (aflCur > 0) { aflCur--; aflRender(); } }
+  function aflJump(i) { aflCur = i; aflRender(); }
+  aflRender();
+
+  /* ── INTERACTIVE QUIZ ── */
+  const QUIZ = [
+    {
+      q: `What sounds most like you right now?`,
+      opts: [
+        { text: `I enjoy building things — apps, websites, tools. I want people to actually use what I make.`, val: `A` },
+        { text: `I'm drawn to data and patterns. I want to understand why things happen and predict what's next.`, val: `D` },
+        { text: `I want to build the AI itself — not use AI tools. I want to train models and own them in production.`, val: `M` }
+      ]
+    },
+    {
+      q: `How much coding experience do you have?`,
+      opts: [
+        { text: `Some — I've written code before but want to go much deeper.`, val: `A` },
+        { text: `Little to none — I'm coming from a non-coding background (operations, finance, analytics).`, val: `D` },
+        { text: `2+ years of real coding experience and I'm comfortable with Python and algorithms.`, val: `M` }
+      ]
+    },
+    {
+      q: `What matters more to you right now?`,
+      opts: [
+        { text: `Getting hired fast — I want a job in the next 12 months in a growing tech company.`, val: `A` },
+        { text: `Building expertise gradually — I'm okay with a longer path if the destination is right.`, val: `D` },
+        { text: `Maximum salary ceiling — I'm optimising for 5-year earnings, not first-year speed.`, val: `M` }
+      ]
+    }
+  ];
+
+  const RESULTS = {
+    A: {
+      tag: `academy`, title: `Academy is your fit.`,
+      why: `You want to build things people use, you have some coding exposure, and you want to move fast. Academy is the broadest path — the largest job market in India, the fastest route from program to first job, and the most direct way to go from "I write some code" to "I build products millions of people use." <strong>Ananya's journey is yours to take.</strong>`,
+      not: [
+        { prog: `Why not DSML right now?`, reason: `DSML is great if you love data — but if your energy is in building, the slower pace of the analytics path will frustrate you.` },
+        { prog: `Why not AIML right now?`, reason: `AIML needs 2+ years of strong coding before it makes sense. The jump would be too steep without more foundation.` }
+      ]
+    },
+    D: {
+      tag: `dsml`, title: `DSML is your fit.`,
+      why: `You're drawn to understanding patterns, and you're comfortable starting from a non-coding background — or you're already in analytics and want to go deeper. DSML is the most accessible entry point into tech, and it leads to roles where you genuinely influence what a company decides to do. <strong>Dev's journey is yours to take.</strong>`,
+      not: [
+        { prog: `Why not Academy right now?`, reason: `Academy requires coding comfort from day one. If you're not there yet, starting with data and building up is the smarter path.` },
+        { prog: `Why not AIML right now?`, reason: `AIML requires strong coding experience and is a specialist path. DSML teaches you the data foundations that make AIML make sense later.` }
+      ]
+    },
+    M: {
+      tag: `aiml`, title: `AIML is your fit.`,
+      why: `You have the technical foundation, you want to build the AI — not just use it — and you're playing the long game on salary. AIML is the hardest path, the most specialised, and the one with the highest ceiling. Roles like ML Engineer and Applied Scientist barely existed 5 years ago and pay more than almost any other engineering track. <strong>Meera's journey is yours to take.</strong>`,
+      not: [
+        { prog: `Why not Academy?`, reason: `Academy is for people who want to build product interfaces and backend systems. If you want to own the AI brain, Academy alone won't get you there.` },
+        { prog: `Why not DSML?`, reason: `DSML builds strong analytics and ML foundations — but if you already have 2+ years of coding and want to own production AI systems, AIML is the more direct route.` }
+      ]
+    }
+  };
+
+  let quizQ = 0;
+  let quizAnswers = [];
+
+  function quizRender() {
+    const q = QUIZ[quizQ];
+    document.getElementById('quiz-q-label').textContent = 'Question ' + (quizQ+1) + ' of ' + QUIZ.length;
+    document.getElementById('quiz-question').textContent = q.q;
+    document.getElementById('quiz-options').innerHTML = q.opts.map((o,i) =>
+      `<button class="quiz-option" onclick="quizAnswer('${o.val}',this)">${o.text}</button>`
+    ).join('');
+    document.querySelectorAll('.quiz-pdot').forEach((d,i) => {
+      d.className = 'quiz-pdot' + (i < quizQ ? ' done' : i === quizQ ? ' active' : '');
+    });
+  }
+
+  function quizAnswer(val, btn) {
+    document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    setTimeout(() => {
+      quizAnswers.push(val);
+      quizQ++;
+      if (quizQ < QUIZ.length) {
+        quizRender();
+      } else {
+        quizShowResult();
+      }
+    }, 320);
+  }
+
+  function quizShowResult() {
+    const counts = { A:0, D:0, M:0 };
+    quizAnswers.forEach(v => counts[v]++);
+    const winner = Object.entries(counts).sort((a,b) => b[1]-a[1])[0][0];
+    const r = RESULTS[winner];
+    document.getElementById('quiz-screen').style.display = 'none';
+    const result = document.getElementById('quiz-result');
+    result.classList.add('show');
+    document.getElementById('qr-tag').textContent = r.tag.toUpperCase();
+    document.getElementById('qr-tag').className = 'quiz-result-tag ' + r.tag;
+    document.getElementById('qr-title').textContent = r.title;
+    document.getElementById('qr-why').innerHTML = r.why;
+    document.getElementById('qr-not').innerHTML = r.not.map(n =>
+      `<div class="quiz-not-row"><strong>${n.prog}</strong> ${n.reason}</div>`
+    ).join('');
+  }
+
+  function quizRestart() {
+    quizQ = 0; quizAnswers = [];
+    document.getElementById('quiz-result').classList.remove('show');
+    document.getElementById('quiz-screen').style.display = 'block';
+    quizRender();
+  }
+
+  quizRender();
+
+  /* ══════════════════════════════════════
+     ANIMATION (e) — ILLUSTRATED FLOW CHART
+     Path draw + travelling dot + node reveal
+  ══════════════════════════════════════ */
+  const iflSection = document.querySelector('.ifl-section');
+  if (iflSection) {
+    const iflObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          // Draw paths
+          document.querySelectorAll('.ifl-path').forEach((p, i) => {
+            setTimeout(() => p.classList.add('drawn'), i * 120);
+          });
+          // Reveal nodes with stagger
+          document.querySelectorAll('.ifl-node').forEach((n, i) => {
+            setTimeout(() => n.classList.add('visible'), 300 + i * 90);
+          });
+          // Start travelling dot after paths drawn
+          setTimeout(() => {
+            document.getElementById('ifl-traveller').classList.add('active');
+            document.getElementById('ifl-traveller-glow').classList.add('active');
+          }, 2400);
+          iflObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    iflObs.observe(iflSection);
+
+    // Click nodes to jump to that step in the stepper below
+    document.querySelectorAll('.ifl-node').forEach(n => {
+      n.addEventListener('click', () => {
+        const i = parseInt(n.getAttribute('data-i'));
+        if (!isNaN(i)) {
+          aflCur = i;
+          aflRender();
+          document.querySelector('.afl-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════
+     ANIMATION (c) — PHONE MOCKUP
+  ══════════════════════════════════════ */
+  const phoneScreen = document.querySelector('.phone-screen');
+  const mockAnnots = document.querySelector('.mockup-annotations');
+  if (phoneScreen) {
+    const phoneObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          phoneScreen.classList.add('animated');
+          if (mockAnnots) mockAnnots.classList.add('animated');
+          phoneObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    phoneObs.observe(phoneScreen);
+  }
+
+  /* ══════════════════════════════════════
+     ANIMATION (d) — COUNT-UP NUMBERS
+  ══════════════════════════════════════ */
+  function animateCount(el) {
+    const target = parseFloat(el.getAttribute('data-target'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = target * eased;
+      el.textContent = prefix + val.toFixed(decimals) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + target.toFixed(decimals) + suffix;
+    };
+    requestAnimationFrame(tick);
+  }
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = '1';
+        animateCount(e.target);
+        countObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count-num').forEach(el => countObs.observe(el));
+
+  /* ══════════════════════════════════════
+     ANIMATION (h) — CAREER TIMELINE FILL
+  ══════════════════════════════════════ */
+  const ctObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('animated');
+        ctObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.ct-card').forEach(c => ctObs.observe(c));
+</script>
+</body>
+</html>
